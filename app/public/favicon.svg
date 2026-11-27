@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b0e14"/>
+  <!-- the borrowed mind -->
+  <circle cx="32" cy="13" r="5.2" fill="#e8e3d5"/>
+  <circle cx="33.8" cy="11.2" r="1.9" fill="#e64ec5"/>
+  <!-- torso -->
+  <path d="M32 18.5 V38.5" stroke="#e8e3d5" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- arms: shoulder -> elbow -> hand -->
+  <path d="M27 22 L20.5 32 L23 42.5" fill="none" stroke="#e8e3d5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 22 L43.5 32 L41 42.5" fill="none" stroke="#e8e3d5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- legs: hip -> foot -->
+  <path d="M28.5 38.5 L26 56" fill="none" stroke="#e8e3d5" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M35.5 38.5 L38 56" fill="none" stroke="#e8e3d5" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- synapses (joints) -->
+  <g fill="#35d0c2">
+    <circle cx="20.5" cy="32" r="2.2"/>
+    <circle cx="43.5" cy="32" r="2.2"/>
+    <circle cx="28.5" cy="38.5" r="2.2"/>
+    <circle cx="35.5" cy="38.5" r="2.2"/>
+  </g>
+</svg>

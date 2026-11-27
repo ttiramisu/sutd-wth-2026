@@ -1,0 +1,13 @@
+# PlatformIO build/cache
+.pio/
+.pio-core/
+
+# Local Python env (PlatformIO core)
+.venv/
+
+# Toolchain artifacts
+*.elf
+*.bin
+
+# clangd / PlatformIO generated flags
+.gcc-flags.json

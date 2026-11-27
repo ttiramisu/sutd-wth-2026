@@ -1,0 +1,167 @@
+// ============================================================
+// HOMUNCULUS — THE EXPRESSIONS (gesture vocabulary)
+// ============================================================
+// The vocabulary the Homunculus — and the human in front of it —
+// learns. Each expression is one surmountable idea from the study of
+// human intelligence: a posture named after a cognitive act.
+//
+// Fields:
+//   id        unique key
+//   label     display name
+//   essence   the human-intelligence concept it embodies
+//   lore      one-line essay for Learn mode's lore panel
+//   ranges    judging bands; joint angles in degrees (interior angle
+//             convention from rig.js), plus optional `handsGap` in
+//             normalized units (~0.08 palms-touch, ~1.5 full span)
+//   target    six angles for the ghost overlay AND the physical
+//             puppet's demonstration pose
+//   genericHint  coaching fallback when no per-criterion hint matches
+
+// Standing hips: judged generously everywhere unless overridden.
+const HIP_TICK = [128, 180];
+
+export const EXPRESSIONS = [
+  {
+    id: 'thinker',
+    label: 'The Thinker',
+    essence: 'deliberation',
+    lore: 'Rodin cast it, you live it: the posture of a mind simulating a world before acting in it.',
+    ranges: {
+      leftShoulder: [60, 115], rightShoulder: [60, 115],
+      leftElbow: [20, 65], rightElbow: [20, 65],
+      handsGap: [0, 0.3],
+      leftHip: HIP_TICK, rightHip: HIP_TICK,
+    },
+    target: { leftShoulder: 88, rightShoulder: 88, leftElbow: 42, rightElbow: 42, leftHip: 168, rightHip: 168 },
+    genericHint: 'Knuckles under the chin, elbows in — fold both arms up tight and hold.',
+  },
+  {
+    id: 'eureka',
+    label: 'Eureka!',
+    essence: 'insight',
+    lore: 'Archimedes ran through the streets; you get one arm to the sky. Insight arrives all at once.',
+    ranges: {
+      rightShoulder: [145, 180], rightElbow: [140, 180],
+      leftShoulder: [0, 45], leftElbow: [120, 180],
+      handsGap: [0.35, 1.2],
+      leftHip: HIP_TICK, rightHip: HIP_TICK,
+    },
+    target: { leftShoulder: 15, rightShoulder: 175, leftElbow: 168, rightElbow: 172, leftHip: 168, rightHip: 168 },
+    genericHint: 'Right arm straight overhead like an exclamation mark; left arm loose at your side.',
+  },
+  {
+    id: 'applause',
+    label: 'Applause',
+    essence: 'recognition',
+    lore: 'Applause is social reinforcement learning — a whole crowd updating the value of what it just saw.',
+    ranges: {
+      leftShoulder: [50, 115], rightShoulder: [50, 115],
+      leftElbow: [55, 125], rightElbow: [55, 125],
+      handsGap: [0, 0.22],
+      leftHip: HIP_TICK, rightHip: HIP_TICK,
+    },
+    target: { leftShoulder: 84, rightShoulder: 84, leftElbow: 92, rightElbow: 92, leftHip: 168, rightHip: 168 },
+    genericHint: 'Elbows out, hands together mid-chest — ready to clap.',
+  },
+  {
+    id: 'shrug',
+    label: 'Shrug',
+    essence: 'uncertainty',
+    lore: 'The honest shrug is metacognition made visible: this body does not know, and shows it.',
+    ranges: {
+      leftShoulder: [20, 80], rightShoulder: [20, 80],
+      leftElbow: [45, 115], rightElbow: [45, 115],
+      handsGap: [0.08, 0.6],
+      leftHip: HIP_TICK, rightHip: HIP_TICK,
+    },
+    target: { leftShoulder: 52, rightShoulder: 52, leftElbow: 82, rightElbow: 82, leftHip: 168, rightHip: 168 },
+    genericHint: 'Upper arms down, forearms up, palms open — shoulders toward the ears.',
+  },
+  {
+    id: 'embrace',
+    label: 'Open Embrace',
+    essence: 'connection',
+    lore: 'Arms wide is the oldest bandwidth upgrade: nothing transfers knowledge between humans faster.',
+    ranges: {
+      leftShoulder: [100, 155], rightShoulder: [100, 155],
+      leftElbow: [130, 180], rightElbow: [130, 180],
+      handsGap: [0.55, 1.6],
+      leftHip: HIP_TICK, rightHip: HIP_TICK,
+    },
+    target: { leftShoulder: 124, rightShoulder: 124, leftElbow: 168, rightElbow: 168, leftHip: 168, rightHip: 168 },
+    genericHint: 'Both arms open wide, nearly straight — the whole world gets a hug.',
+  },
+  {
+    id: 'salute',
+    label: 'Salute',
+    essence: 'attention',
+    lore: 'A salute is attention made ceremonial — top-down control seizing every muscle below the neck.',
+    ranges: {
+      rightShoulder: [55, 115], rightElbow: [10, 55],
+      leftShoulder: [0, 35], leftElbow: [130, 180],
+      handsGap: [0.15, 0.8],
+      leftHip: HIP_TICK, rightHip: HIP_TICK,
+    },
+    target: { leftShoulder: 12, rightShoulder: 88, leftElbow: 170, rightElbow: 30, leftHip: 168, rightHip: 168 },
+    genericHint: 'Right hand sharp to the brow, left arm straight and still.',
+  },
+  {
+    id: 'skyward',
+    label: 'Skyward Reach',
+    essence: 'aspiration',
+    lore: 'Both arms overhead: the body language of goals — reaching for things that do not exist yet.',
+    ranges: {
+      leftShoulder: [145, 180], rightShoulder: [145, 180],
+      leftElbow: [140, 180], rightElbow: [140, 180],
+      handsGap: [0, 0.7],
+      leftHip: HIP_TICK, rightHip: HIP_TICK,
+    },
+    target: { leftShoulder: 172, rightShoulder: 172, leftElbow: 174, rightElbow: 174, leftHip: 170, rightHip: 170 },
+    genericHint: 'Both arms straight up — a body-length exclamation.',
+  },
+  {
+    id: 'stride',
+    label: 'Stride',
+    essence: 'momentum',
+    lore: 'Contralateral march: why walking involves opposite arm-to-leg coupling — spinal clocks doing arithmetic.',
+    ranges: {
+      rightShoulder: [40, 115], rightElbow: [20, 95],
+      leftShoulder: [0, 40], leftElbow: [100, 180],
+      rightHip: [85, 150], leftHip: [145, 180],
+    },
+    target: { leftShoulder: 18, rightShoulder: 76, leftElbow: 158, rightElbow: 52, leftHip: 168, rightHip: 118 },
+    genericHint: 'March — right arm pumped up, left arm swung back, right knee lifted.',
+  },
+];
+
+export const EXPRESSION_BY_ID = Object.fromEntries(
+  EXPRESSIONS.map((e) => [e.id, e]),
+);
+
+export function getExpression(id) {
+  return EXPRESSION_BY_ID[id] ?? null;
+}
+
+// Auto-generated coaching hint for one criterion, mirrored from the
+// joint's plain-language label. direction: 'low' | 'high' | null.
+export function hintForCriterion(criterionKey, direction) {
+  if (!direction) return null;
+  const labels = {
+    leftShoulder: 'left arm (lift)',
+    rightShoulder: 'right arm (lift)',
+    leftElbow: 'left elbow bend',
+    rightElbow: 'right elbow bend',
+    leftHip: 'left knee lift',
+    rightHip: 'right knee lift',
+    handsGap: 'hand separation',
+  };
+  const label = labels[criterionKey] ?? criterionKey;
+  if (criterionKey === 'handsGap') {
+    return direction === 'low'
+      ? 'Move your hands further apart'
+      : 'Bring your hands closer together';
+  }
+  return direction === 'low'
+    ? `Increase your ${label}`
+    : `Decrease your ${label}`;
+}

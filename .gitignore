@@ -1,0 +1,21 @@
+# Node / app
+node_modules/
+dist/
+coverage/
+*.local
+.npm-cache/
+
+# PlatformIO / firmware
+firmware/.pio/
+firmware/.pio-core/
+firmware/.venv/
+firmware/.gcc-flags.json
+firmware/*.elf
+firmware/*.bin
+
+# OS noise
+.DS_Store
+
+# Env
+.env
+.env.*
