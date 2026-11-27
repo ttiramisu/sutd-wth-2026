@@ -20,8 +20,9 @@ export function drawSkeleton(
     dim = false,
   } = {},
 ) {
-  if (!ctx || !points) return;
+  if (!ctx) return;
   ctx.clearRect(0, 0, width, height);
+  if (!points) return; // clear last skeleton, leave the video visible
   ctx.save();
   ctx.globalAlpha = dim ? 0.4 : 1;
   ctx.strokeStyle = color;

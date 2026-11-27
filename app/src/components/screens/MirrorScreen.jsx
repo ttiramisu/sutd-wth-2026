@@ -38,6 +38,7 @@ export default function MirrorScreen({ onExit }) {
   const measuredRef = useRef(null);
   const pointsRef = useRef(null);
   const frameTimesRef = useRef([]);
+  const lastPointsAtRef = useRef(0);
 
   // Interactive flags mirrored into refs for the rAF loop.
   const [swapLR, setSwapLR] = useState(settings.swapLR);
@@ -61,10 +62,12 @@ export default function MirrorScreen({ onExit }) {
   // Throttled display state for React-rendered bits.
   const [displayPose, setDisplayPose] = useState(NEUTRAL_POSE);
   const [fps, setFps] = useState(0);
+  const [personVisible, setPersonVisible] = useState(false);
 
   const onFrame = useCallback(({ points, angles }) => {
     pointsRef.current = points;
     if (angles) measuredRef.current = angles;
+    if (points) lastPointsAtRef.current = performance.now();
     const now = performance.now();
     const times = frameTimesRef.current;
     times.push(now);
@@ -93,44 +96,52 @@ export default function MirrorScreen({ onExit }) {
     const smoothRef = { pose: { ...NEUTRAL_POSE } };
 
     const tick = (now) => {
-      const measured = measuredRef.current;
-      if (measured) {
-        const target = clampPose(measured);
-        const tau = Math.max(20, settings.smoothTauMs);
-        const alpha = 1 - Math.exp(-(now - last) / tau);
-        smoothRef.pose = easePose(smoothRef.pose, target, alpha);
-        last = now;
-
-        // draw skeleton at ~30 fps
+      // Draw at ~30 fps — camera health is ALWAYS reported: fps counts
+      // processed video frames whether or not a body was found, and the
+      // skeleton redraws whenever landmarks exist. A frozen "0 fps" with
+      // a running camera is a UI lie.
+      if (now - lastDraw > 33) {
+        lastDraw = now;
         const canvas = canvasRef.current;
-        if (canvas && now - lastDraw > 33) {
-          lastDraw = now;
-          const w = canvas.clientWidth;
-          const h = canvas.clientHeight;
-          if (w > 0 && h > 0) {
-            if (canvas.width !== w) canvas.width = w;
-            if (canvas.height !== h) canvas.height = h;
-            if (skeletonRef.current) {
-              drawSkeleton(canvas.getContext('2d'), pointsRef.current, {
-                width: w,
-                height: h,
-              });
-            } else {
-              canvas.getContext('2d').clearRect(0, 0, w, h);
-            }
+        const w = canvas?.clientWidth ?? 0;
+        const h = canvas?.clientHeight ?? 0;
+        if (canvas && w > 0 && h > 0) {
+          if (canvas.width !== w) canvas.width = w;
+          if (canvas.height !== h) canvas.height = h;
+          if (skeletonRef.current) {
+            drawSkeleton(canvas.getContext('2d'), pointsRef.current, {
+              width: w,
+              height: h,
+            });
+          } else {
+            canvas.getContext('2d').clearRect(0, 0, w, h);
           }
-          setDisplayPose({ ...smoothRef.pose });
-          setFps(frameTimesRef.current.length);
         }
+        setFps(frameTimesRef.current.length);
+        setPersonVisible(now - lastPointsAtRef.current < 1500);
 
-        // fire down the corticospinal tract at most every SEND_INTERVAL
-        if (sendRef.current && now - lastSend >= CONFIG.SEND_INTERVAL_MS) {
-          lastSend = now;
-          const toSend = swapRef.current
-            ? swapLRPose(smoothRef.pose)
-            : smoothRef.pose;
-          serialSendRef.current?.(toSend);
+        const measured = measuredRef.current;
+        if (measured) {
+          const target = clampPose(measured);
+          const tau = Math.max(20, settings.smoothTauMs);
+          const alpha = 1 - Math.exp(-(now - last) / tau);
+          smoothRef.pose = easePose(smoothRef.pose, target, alpha);
+          last = now;
+          setDisplayPose({ ...smoothRef.pose });
         }
+      }
+
+      // fire down the corticospinal tract at most every SEND_INTERVAL
+      if (
+        measuredRef.current &&
+        sendRef.current &&
+        now - lastSend >= CONFIG.SEND_INTERVAL_MS
+      ) {
+        lastSend = now;
+        const toSend = swapRef.current
+          ? swapLRPose(smoothRef.pose)
+          : smoothRef.pose;
+        serialSendRef.current?.(toSend);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -138,8 +149,11 @@ export default function MirrorScreen({ onExit }) {
     return () => cancelAnimationFrame(raf);
   }, [settings.smoothTauMs]);
 
-  // Stop the camera when leaving the screen.
-  useEffect(() => () => pose.stop(), [pose]);
+  // Stop the camera when leaving the screen. Depend on the stable
+  // `stop` callback — depending on `pose` (a new object when status
+  // changes) would stop the camera right after it starts.
+  const stopPose = pose.stop;
+  useEffect(() => () => stopPose(), [stopPose]);
 
   const anglesRow = ANGLE_KEYS.map((key, i) => (
     <span key={key} className="angle-chip">
@@ -175,6 +189,11 @@ export default function MirrorScreen({ onExit }) {
             )}
             {pose.status === 'running' && (
               <div className="fps-badge">{fps} fps</div>
+            )}
+            {pose.status === 'running' && !personVisible && (
+              <div className="attention-banner">
+                no body in view — step into frame
+              </div>
             )}
           </WebcamFeed>
         </section>

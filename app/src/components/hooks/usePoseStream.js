@@ -9,7 +9,7 @@
 // The heavy library is dynamically imported on first start so the
 // main bundle boots fast; wasm + model load once per session.
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   namedPointsFromLandmarks,
   anglesFromPoints,
@@ -31,6 +31,7 @@ export function usePoseStream() {
   const lastVideoTimeRef = useRef(-1);
   const onFrameRef = useRef(null);
   const mirroredRef = useRef(true);
+  const detectionErrorRef = useRef(false);
 
   const stop = useCallback(() => {
     runningRef.current = false;
@@ -91,8 +92,10 @@ export function usePoseStream() {
         video.srcObject = stream;
         await video.play();
 
-        // 3) per-frame loop, self-scheduling
+        // 3) per-frame loop, self-scheduling. The runningRef guard lets
+        // stop() end the chain on the very next frame (no zombie loops).
         const step = () => {
+          if (!runningRef.current) return;
           const currentVideo = videoRef.current;
           const landmarker = landmarkerRef.current;
           if (currentVideo && landmarker && currentVideo.readyState >= 2) {
@@ -112,8 +115,17 @@ export function usePoseStream() {
                 if (onFrameRef.current) {
                   onFrameRef.current({ points, angles });
                 }
-              } catch {
-                // single-frame inference hiccup; keep going
+                if (import.meta.env.DEV) {
+                  window.__hmcFrames = (window.__hmcFrames || 0) + 1;
+                }
+              } catch (err) {
+                // A persistent detectForVideo failure is a setup problem
+                // (GPU delegate incompatibility, WebGL loss, …), not a
+                // single-frame hiccup — surface it once so it is visible.
+                if (!detectionErrorRef.current) {
+                  detectionErrorRef.current = true;
+                  console.error('[pose] detectForVideo failed:', err);
+                }
               }
             }
           }
@@ -140,5 +152,11 @@ export function usePoseStream() {
     mirroredRef.current = mirrored;
   }, []);
 
-  return { status, error, start, stop, setMirrored };
+  // Stable identity unless status/error actually change — a new object
+  // every render would re-trigger any effect keyed on `pose` and, in the
+  // camera screens, call stop() right after start().
+  return useMemo(
+    () => ({ status, error, start, stop, setMirrored }),
+    [status, error, start, stop, setMirrored],
+  );
 }

@@ -89,7 +89,11 @@ export default function LearnScreen({ onExit }) {
     }
   }, [onFrame, pose, settings.mirroredCam]);
 
-  useEffect(() => () => pose.stop(), [pose]);
+  // Stop the camera when leaving the screen. Depend on the stable
+  // `stop` callback — depending on `pose` would stop the camera on
+  // every status change (loading → running kills it instantly).
+  const stopPose = pose.stop;
+  useEffect(() => () => stopPose(), [stopPose]);
 
   // Puppet demonstrates the current expression when it changes.
   const sendDemonstration = useCallback(
