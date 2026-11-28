@@ -2,37 +2,70 @@
 // HOMUNCULUS — OPTIONS (proprioception)
 // ============================================================
 // Where the body meets its self-model: link state, live serial
-// console, per-joint trims (persisted on the device in NVS), the
-// device-side mirror flag, and app-side preferences.
+// console, per-joint trims (persisted on the device in NVS), and
+// app-side preferences. The firmware-level M command is deliberately
+// NOT exposed here — the app does its own L/R mirroring in software,
+// and a device-side M would cancel it. (The app normalizes M off on
+// connect; M remains a serial-terminal command for headless use.)
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TopBar from '../shared/TopBar.jsx';
 import { useSerial } from '../hooks/SerialContext.jsx';
 import { useSettings } from '../settings.js';
 import { JOINTS } from '../rig.js';
 import { synth } from '../synth.js';
 
+// A drag across the trim slider fires dozens of change events; each
+// un-debounced T command persists to flash on the device. Debounce.
+const TRIM_DEBOUNCE_MS = 250;
+
 export default function OptionsScreen({ onExit }) {
   const serial = useSerial();
   const { settings, update } = useSettings();
-  const [mirrorOn, setMirrorOn] = useState(null); // null = unknown
   const [trimDraft, setTrimDraft] = useState(() => {
     const t = {};
     for (const j of JOINTS) t[j.key] = 0;
     return t;
   });
+  const trimTimersRef = useRef({});
+
+  // Sync the local draft with the device's persisted trims whenever a
+  // fresh status line arrives (the app auto-queries on connect). Adjust
+  // state during render — the React pattern for props-derived state,
+  // re-rendered before commit so there is no cascade.
+  const [syncedInfo, setSyncedInfo] = useState(null);
+  const info = serial.deviceInfo;
+  if (info && info !== syncedInfo) {
+    setSyncedInfo(info);
+    if (Array.isArray(info.trims)) {
+      setTrimDraft((prev) => {
+        const next = { ...prev };
+        JOINTS.forEach((j, i) => {
+          const t = info.trims[i];
+          if (Number.isFinite(t)) next[j.key] = t;
+        });
+        return next;
+      });
+    }
+  }
 
   const sendTrimIfChanged = (joint, value) => {
     const parsed = Number(value);
     if (Number.isNaN(parsed)) return;
     setTrimDraft((prev) => ({ ...prev, [joint.key]: parsed }));
-    serial.sendTrim(joint.id, parsed);
+    // Debounce the flash write: send T once the slider settles.
+    clearTimeout(trimTimersRef.current[joint.key]);
+    trimTimersRef.current[joint.key] = setTimeout(() => {
+      serial.sendTrim(joint.id, parsed);
+    }, TRIM_DEBOUNCE_MS);
   };
 
-  const sendMirror = (on) => {
-    setMirrorOn(on);
-    serial.sendMirror(on);
-  };
+  useEffect(
+    () => () => {
+      for (const t of Object.values(trimTimersRef.current)) clearTimeout(t);
+    },
+    [],
+  );
 
   return (
     <main className="screen">
@@ -128,13 +161,6 @@ export default function OptionsScreen({ onExit }) {
             </button>
             <button type="button" className="ghost-btn" onClick={serial.relax}>
               relax all (R)
-            </button>
-            <button
-              type="button"
-              className={`chip-btn ${mirrorOn === true ? 'active' : ''}`}
-              onClick={() => sendMirror(mirrorOn !== true)}
-            >
-              device mirror: {mirrorOn === null ? '?' : mirrorOn ? 'on' : 'off'}
             </button>
           </div>
         </section>

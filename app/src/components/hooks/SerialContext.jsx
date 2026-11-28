@@ -35,6 +35,10 @@ export function SerialProvider({ children, baudRate = CONFIG.SERIAL_BAUD }) {
   const [deviceInfo, setDeviceInfo] = useState(null);
   const lastPoseSentRef = useRef(0);
 
+  // The underlying write primitive, extracted so the callbacks below
+  // keep stable identities across provider re-renders.
+  const { sendLine } = link;
+
   // Parse every inbound device line; keep the freshest status beam
   // available to the Options screen and device HUD. `subscribe` is a
   // stable callback, so this effect runs exactly once.
@@ -47,9 +51,20 @@ export function SerialProvider({ children, baudRate = CONFIG.SERIAL_BAUD }) {
     return unsubscribe;
   }, [subscribe]);
 
-  // The underlying write primitive, extracted so the callbacks below
-  // keep stable identities across provider re-renders.
-  const { sendLine } = link;
+  // Normalize the device on connect: fetch the status line so deviceInfo
+  // actually populates (the device only emits it unprompted at boot), and
+  // clear the firmware mirror flag — the app does its own L/R swapping in
+  // software, so a leftover M1 from serial-terminal fiddling would cancel
+  // it and the puppet would match instead of mirror.
+  const { status: linkStatus } = link;
+  useEffect(() => {
+    if (linkStatus !== 'connected') return undefined;
+    const t = setTimeout(() => {
+      sendLine(buildStatusQuery());
+      sendLine(buildMirrorCommand(false));
+    }, 300);
+    return () => clearTimeout(t);
+  }, [linkStatus, sendLine]);
 
   // Throttled pose streaming: the vision loop runs at rAF speed, but
   // the tract only fires ~25 Hz max. Dropped frames are harmless —

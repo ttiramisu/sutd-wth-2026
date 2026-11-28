@@ -154,6 +154,7 @@ export default function FlowScreen({ routine, onExit, onDone }) {
     if (phase !== 'playing') return undefined;
     let raf;
     let lastHudPush = 0;
+    let lastWindowCommit = 0;
     const tick = (now) => {
       const t = Math.min(synth.elapsed(), routine.seconds);
       const timeline = routine.timeline;
@@ -182,15 +183,18 @@ export default function FlowScreen({ routine, onExit, onDone }) {
           const expression = getExpression(timeline[idx].expression);
           const result = scorePose(measured, expression, points);
           const good = isGoodForm(result);
-          setWindows((prev) => {
-            const next = [...prev];
-            const w = { ...next[idx] };
-            w.total += 1;
-            if (good) w.matched += 1;
-            next[idx] = w;
-            windowsRef.current = next;
-            return next;
-          });
+          const next = [...windowsRef.current];
+          const w = { ...next[idx] };
+          w.total += 1;
+          if (good) w.matched += 1;
+          next[idx] = w;
+          windowsRef.current = next;
+          // Commit to React at UI cadence, not rAF cadence — the strip
+          // only shows judgements, so a 60 Hz setWindows was pure churn.
+          if (now - lastWindowCommit > 100) {
+            lastWindowCommit = now;
+            setWindows(next);
+          }
         }
       }
 

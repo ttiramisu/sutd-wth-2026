@@ -127,6 +127,7 @@ Open the app → **Options → connect puppet** → put the ESP32 on its beam, p
 | [`docs/PROTOCOL.md`](docs/PROTOCOL.md) | The serial protocol v1: every command, every reply, worked examples. |
 | [`docs/APP.md`](docs/APP.md) | App architecture, data flow, dev commands, how to add expressions/routines. |
 | [`docs/CALIBRATION.md`](docs/CALIBRATION.md) | Centering horns, trimming zeros, verifying range — on the device and from the app. |
+| [`docs/SETTINGS.md`](docs/SETTINGS.md) | **The complete settings guide** — every firmware pin/constant, app preference, and device runtime command, with worked examples and symptom→fix recipes. |
 
 ## Safety notes (read before powering servos)
 
