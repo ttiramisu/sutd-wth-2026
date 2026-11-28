@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 3508 4961">
+  <!-- ============================================================
+       HOMUNCULUS — identity poster (A3, 300 dpi)
+       Print: open in Chrome → Cmd+P → A3 · margins none · background ✓
+       ============================================================ -->
+  <defs>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0.3" stop-color="#e8e3d5"/>
+      <stop offset="0.9" stop-color="#35d0c2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#1a2438"/>
+      <stop offset="0.55" stop-color="#0e1420"/>
+      <stop offset="1" stop-color="#0b0e14"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="3508" height="4961" fill="url(#glow)"/>
+
+  <!-- faint synapse field -->
+  <g stroke="#35d0c2" stroke-opacity="0.07" stroke-width="3" fill="none">
+    <path d="M 300 700 L 900 420 L 1500 660 L 2100 380 L 2700 700"/>
+    <path d="M 200 3800 L 800 4100 L 1400 3850 L 2600 4150"/>
+    <path d="M 3100 900 L 3300 1600 L 3050 2300"/>
+    <path d="M 200 1500 L 380 2100 L 240 2700"/>
+  </g>
+  <g fill="#35d0c2" fill-opacity="0.16">
+    <circle cx="900" cy="420" r="10"/><circle cx="1500" cy="660" r="14"/>
+    <circle cx="2100" cy="380" r="10"/><circle cx="2700" cy="700" r="12"/>
+    <circle cx="800" cy="4100" r="12"/><circle cx="2600" cy="4150" r="10"/>
+    <circle cx="3300" cy="1600" r="10"/><circle cx="380" cy="2100" r="12"/>
+  </g>
+
+  <!-- kicker -->
+  <text x="1754" y="330" text-anchor="middle"
+        font-family="'SF Mono','Cascadia Code',Menlo,Consolas,monospace"
+        font-size="58" letter-spacing="26" fill="#35d0c2">A STUDY OF HUMAN INTELLIGENCE, IN SIX JOINTS</text>
+
+  <!-- wordmark -->
+  <text x="1754" y="930" text-anchor="middle"
+        font-family="'SF Mono','Cascadia Code',Menlo,Consolas,monospace"
+        font-weight="800" font-size="520" letter-spacing="6"
+        fill="url(#wordmark)">HOMUNCULUS</text>
+
+  <!-- subtitle -->
+  <text x="1754" y="1130" text-anchor="middle"
+        font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
+        font-size="100" fill="#8a93a6">a marionette with a borrowed mind</text>
+
+  <!-- ===================== puppet (pose: arms open, L/R shoulder 110°, elbow 160°, hip 168°) ===================== -->
+  <g transform="translate(1354,1590) scale(4.0)">
+    <g stroke="#e8e3d5" stroke-opacity="0.35" stroke-width="2.2">
+      <line x1="-24" y1="6" x2="224" y2="6"/>
+      <line x1="100" y1="6" x2="100" y2="20"/>
+      <line x1="-20" y1="6" x2="3.9" y2="17.9"/>
+      <line x1="220" y1="6" x2="196.1" y2="17.9"/>
+    </g>
+    <circle cx="100" cy="34" r="12.5" fill="none" stroke="#e8e3d5" stroke-width="5.5"/>
+    <circle cx="104" cy="30" r="3.2" fill="#35d0c2"/>
+    <g stroke="#e8e3d5" stroke-width="5.5" stroke-linecap="round" fill="none">
+      <line x1="100" y1="47" x2="100" y2="118"/>
+      <line x1="74" y1="58" x2="126" y2="58"/>
+      <line x1="82" y1="118" x2="118" y2="118"/>
+      <path d="M 74 58 L 34.5 43.6 L 3.9 17.9"/>
+      <path d="M 126 58 L 165.5 43.6 L 196.1 17.9"/>
+      <line x1="82" y1="118" x2="72.1" y2="164.7"/>
+      <line x1="118" y1="118" x2="127.9" y2="164.7"/>
+    </g>
+    <g fill="#35d0c2">
+      <circle cx="34.5" cy="43.6" r="5.4"/>
+      <circle cx="165.5" cy="43.6" r="5.4"/>
+      <circle cx="82" cy="118" r="5.4"/>
+      <circle cx="118" cy="118" r="5.4"/>
+    </g>
+  </g>
+  <text x="1754" y="2370" text-anchor="middle"
+        font-family="'SF Mono',Menlo,monospace" font-size="52"
+        letter-spacing="8" fill="#8a93a6">motor homunculus · 6 DOF · PCA9685 spinal cord · ESP32-S3 brainstem</text>
+
+  <!-- ===================== left column: the four ingredients ===================== -->
+  <text x="150" y="2700"
+        font-family="'SF Mono',Menlo,monospace" font-size="60"
+        letter-spacing="12" fill="#e64ec5">THE FOUR INGREDIENTS</text>
+
+  <g transform="translate(150,2780)">
+    <rect width="760" height="330" rx="26" fill="#12161f" stroke="#263042" stroke-width="3"/>
+    <text x="50" y="92" font-family="'SF Mono',Menlo,monospace" font-size="62" fill="#e8e3d5" letter-spacing="4">IMITATION</text>
+    <text x="50" y="152" font-family="'SF Mono',Menlo,monospace" font-size="42" fill="#35d0c2">MIRROR MODE</text>
+    <text x="50" y="222" font-family="system-ui,-apple-system,sans-serif" font-size="42" fill="#8a93a6">it copies your body, live —</text>
+    <text x="50" y="280" font-family="system-ui,-apple-system,sans-serif" font-size="42" fill="#8a93a6">your right arm its left</text>
+    <text x="50" y="312" font-family="'SF Mono',Menlo,monospace" font-size="30" fill="#e64ec5" letter-spacing="2">THE MIRROR SYSTEM</text>
+  </g>
+  <g transform="translate(150,3150)">
+    <rect width="760" height="330" rx="26" fill="#12161f" stroke="#263042" stroke-width="3"/>
+    <text x="50" y="92" font-family="'SF Mono',Menlo,monospace" font-size="62" fill="#e8e3d5" letter-spacing="4">PRACTICE</text>
+    <text x="50" y="152" font-family="'SF Mono',Menlo,monospace" font-size="42" fill="#35d0c2">LEARN MODE</text>
+    <text x="50" y="222" font-family="system-ui,-apple-system,sans-serif" font-size="42" fill="#8a93a6">per-joint feedback:</text>
+    <text x="50" y="280" font-family="system-ui,-apple-system,sans-serif" font-size="42" fill="#8a93a6">“decrease your left elbow”</text>
+    <text x="50" y="312" font-family="'SF Mono',Menlo,monospace" font-size="30" fill="#e64ec5" letter-spacing="2">DELIBERATE PRACTICE</text>
+  </g>
+  <g transform="translate(150,3520)">
+    <rect width="760" height="330" rx="26" fill="#12161f" stroke="#263042" stroke-width="3"/>
+    <text x="50" y="92" font-family="'SF Mono',Menlo,monospace" font-size="62" fill="#e8e3d5" letter-spacing="4">REWARD</text>
+    <text x="50" y="152" font-family="'SF Mono',Menlo,monospace" font-size="42" fill="#35d0c2">FLOW MODE</text>
+    <text x="50" y="222" font-family="system-ui,-apple-system,sans-serif" font-size="42" fill="#8a93a6">perfect · good · miss —</text>
+    <text x="50" y="280" font-family="system-ui,-apple-system,sans-serif" font-size="42" fill="#8a93a6">combo multiplier ×2</text>
+    <text x="50" y="312" font-family="'SF Mono',Menlo,monospace" font-size="30" fill="#e64ec5" letter-spacing="2">THE DOPAMINE LOOP</text>
+  </g>
+  <g transform="translate(150,3890)">
+    <rect width="760" height="330" rx="26" fill="#12161f" stroke="#263042" stroke-width="3"/>
+    <text x="50" y="92" font-family="'SF Mono',Menlo,monospace" font-size="62" fill="#e8e3d5" letter-spacing="4">MEMORY</text>
+    <text x="50" y="152" font-family="'SF Mono',Menlo,monospace" font-size="42" fill="#35d0c2">STUDIO MODE</text>
+    <text x="50" y="222" font-family="system-ui,-apple-system,sans-serif" font-size="42" fill="#8a93a6">capture a pose once,</text>
+    <text x="50" y="280" font-family="system-ui,-apple-system,sans-serif" font-size="42" fill="#8a93a6">replay it forever</text>
+    <text x="50" y="312" font-family="'SF Mono',Menlo,monospace" font-size="30" fill="#e64ec5" letter-spacing="2">PROCEDURAL MEMORY</text>
+  </g>
+
+  <!-- ===================== right column: the nervous system ===================== -->
+  <text x="2598" y="2700"
+        font-family="'SF Mono',Menlo,monospace" font-size="60"
+        letter-spacing="12" fill="#35d0c2">THE NERVOUS SYSTEM</text>
+
+  <g transform="translate(2598,2780)">
+    <rect width="760" height="1440" rx="26" fill="#12161f" stroke="#263042" stroke-width="3"/>
+    <g stroke="#263042" stroke-width="2">
+      <line x1="0" y1="180" x2="760" y2="180"/>
+      <line x1="0" y1="360" x2="760" y2="360"/>
+      <line x1="0" y1="540" x2="760" y2="540"/>
+      <line x1="0" y1="720" x2="760" y2="720"/>
+      <line x1="0" y1="900" x2="760" y2="900"/>
+      <line x1="0" y1="1080" x2="760" y2="1080"/>
+      <line x1="0" y1="1260" x2="760" y2="1260"/>
+    </g>
+    <g font-family="'SF Mono',Menlo,monospace" font-size="48" fill="#e8e3d5">
+      <text x="46" y="100">EYES</text>
+      <text x="46" y="280">VISUAL CORTEX</text>
+      <text x="46" y="460">BRAINSTEM</text>
+      <text x="46" y="640">SPINAL CORD</text>
+      <text x="46" y="820">MUSCLES</text>
+      <text x="46" y="1000">PROPRIOCEPTION</text>
+      <text x="46" y="1180">FAINT REFLEX</text>
+      <text x="46" y="1370" fill="#35d0c2">AND ALL OF IT</text>
+    </g>
+    <g font-family="'SF Mono',Menlo,monospace" font-size="34" fill="#8a93a6">
+      <text x="46" y="152">webcam · MediaPipe</text>
+      <text x="46" y="332">33 landmarks → 6 angles</text>
+      <text x="46" y="512">ESP32-S3-WROOM-1</text>
+      <text x="46" y="692">PCA9685 · 50 Hz PWM</text>
+      <text x="46" y="872">6 servos · 2/arm · 1/leg</text>
+      <text x="46" y="1052">trims persisted in flash</text>
+      <text x="46" y="1232">BOOT → all servos limp</text>
+      <text x="46" y="1422" fill="#35d0c2">yours, borrowed</text>
+    </g>
+  </g>
+
+  <!-- voice ribbon -->
+  <g transform="translate(150,4420)">
+    <rect width="3208" height="220" rx="26" fill="#12161f" stroke="#35d0c2" stroke-opacity="0.5" stroke-width="3"/>
+    <text x="60" y="92" font-family="'SF Mono',Menlo,monospace" font-size="42" fill="#35d0c2" letter-spacing="6">VOICE — THE DORSAL STREAM</text>
+    <text x="60" y="168" font-family="system-ui,-apple-system,sans-serif" font-size="50" fill="#e8e3d5">say “do some wushu” — 打拳 · buat silat · வுஷு — and it runs an 18-move Taiji Quan slow form (~29 s)</text>
+  </g>
+
+  <!-- quote -->
+  <text x="1754" y="4800" text-anchor="middle"
+        font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
+        font-style="italic" font-size="84" fill="#e8e3d5">“It has no mind of its own.</text>
+  <text x="1754" y="4900" text-anchor="middle"
+        font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
+        font-style="italic" font-size="84" fill="#e8e3d5">Every move it makes, it learned from a human.”</text>
+
+  <!-- footer -->
+  <g font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#8a93a6">
+    <text x="150" y="4954">github.com/ttiramisu/sutd-wth-2026</text>
+    <text x="1754" y="4954" text-anchor="middle">HOMUNCULUS v1.0</text>
+    <text x="3358" y="4954" text-anchor="end">SUTD WTH 2026</text>
+  </g>
+</svg>

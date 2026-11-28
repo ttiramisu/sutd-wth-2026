@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 3508 4961">
+  <!-- ============================================================
+       HOMUNCULUS — the four pillars poster (A3, 300 dpi)
+       ============================================================ -->
+  <defs>
+    <radialGradient id="glow3" cx="0.5" cy="0.2" r="1">
+      <stop offset="0" stop-color="#1a2438"/>
+      <stop offset="0.55" stop-color="#0e1420"/>
+      <stop offset="1" stop-color="#0b0e14"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="3508" height="4961" fill="url(#glow3)"/>
+
+  <!-- header -->
+  <text x="1754" y="330" text-anchor="middle"
+        font-family="'SF Mono',Menlo,monospace" font-size="58"
+        letter-spacing="26" fill="#35d0c2">FOUR THINGS A BODY CAN LEARN</text>
+  <text x="1754" y="700" text-anchor="middle"
+        font-family="'SF Mono','Cascadia Code',Menlo,Consolas,monospace"
+        font-weight="800" font-size="255" letter-spacing="8" fill="#e8e3d5">WHAT SIX JOINTS KNOW</text>
+  <text x="1754" y="870" text-anchor="middle"
+        font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
+        font-size="66" fill="#8a93a6">each mode is one ingredient of human intelligence, isolated and trainable</text>
+
+  <!-- ===================== card 1: IMITATION ===================== -->
+  <g transform="translate(150,980)">
+    <rect width="1554" height="1700" rx="30" fill="#12161f" stroke="#263042" stroke-width="4"/>
+    <g transform="translate(220,330)" stroke="#35d0c2" stroke-width="8" stroke-linecap="round" fill="none">
+      <g transform="translate(-110,0)">
+        <circle cx="0" cy="-120" r="34"/>
+        <line x1="0" y1="-86" x2="0" y2="30"/>
+        <line x1="0" y1="-30" x2="64" y2="-110"/>
+        <line x1="0" y1="-30" x2="-56" y2="-96"/>
+        <line x1="0" y1="30" x2="-42" y2="120"/>
+        <line x1="0" y1="30" x2="42" y2="120"/>
+      </g>
+      <g transform="translate(110,0)">
+        <circle cx="0" cy="-120" r="34"/>
+        <line x1="0" y1="-86" x2="0" y2="30"/>
+        <line x1="0" y1="-30" x2="-64" y2="-110"/>
+        <line x1="0" y1="-30" x2="56" y2="-96"/>
+        <line x1="0" y1="30" x2="-42" y2="120"/>
+        <line x1="0" y1="30" x2="42" y2="120"/>
+      </g>
+    </g>
+    <text x="90" y="640" font-family="'SF Mono',Menlo,monospace" font-size="96" fill="#e8e3d5" letter-spacing="6">IMITATION</text>
+    <text x="90" y="715" font-family="'SF Mono',Menlo,monospace" font-size="50" fill="#35d0c2">MIRROR MODE</text>
+    <g font-family="system-ui,-apple-system,sans-serif" font-size="56" fill="#8a93a6">
+      <text x="90" y="840">stand in front of the camera. your</text>
+      <text x="90" y="915">six joint angles stream to the servos</text>
+      <text x="90" y="990">~25 times a second — your right arm</text>
+      <text x="90" y="1065">drives its left. it copies your body</text>
+      <text x="90" y="1140">while you watch it copy you.</text>
+    </g>
+    <line x1="90" y1="1290" x2="1464" y2="1290" stroke="#263042" stroke-width="3"/>
+    <text x="90" y="1400" font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#e64ec5" letter-spacing="4">THE MIRROR SYSTEM</text>
+    <g font-family="system-ui,-apple-system,sans-serif" font-size="48" fill="#8a93a6">
+      <text x="90" y="1490">premotor neurons fire both when a</text>
+      <text x="90" y="1558">macaque grasps a raisin and when it</text>
+      <text x="90" y="1626">watches one grasped (Rizzolatti 1996):</text>
+      <text x="90" y="1694" fill="#e8e3d5">understanding is motor simulation.</text>
+    </g>
+  </g>
+
+  <!-- ===================== card 2: PRACTICE ===================== -->
+  <g transform="translate(1804,980)">
+    <rect width="1554" height="1700" rx="30" fill="#12161f" stroke="#263042" stroke-width="4"/>
+    <g transform="translate(220,280)" stroke="#35d0c2" stroke-width="8" stroke-linecap="round" fill="none">
+      <rect x="-60" y="-40" width="360" height="420" rx="26"/>
+      <path d="M -20 50 L 0 74 L 46 22"/>
+      <path d="M -20 190 L 0 214 L 46 162"/>
+      <line x1="100" y1="52" x2="250" y2="52" stroke="#8a93a6"/>
+      <line x1="100" y1="192" x2="250" y2="192" stroke="#8a93a6"/>
+      <line x1="100" y1="330" x2="250" y2="330" stroke="#263042"/>
+    </g>
+    <text x="90" y="640" font-family="'SF Mono',Menlo,monospace" font-size="96" fill="#e8e3d5" letter-spacing="6">PRACTICE</text>
+    <text x="90" y="715" font-family="'SF Mono',Menlo,monospace" font-size="50" fill="#35d0c2">LEARN MODE</text>
+    <g font-family="system-ui,-apple-system,sans-serif" font-size="56" fill="#8a93a6">
+      <text x="90" y="840">hold the Thinker. the app does not say</text>
+      <text x="90" y="915">“wrong” — it names the joint and the</text>
+      <text x="90" y="990">direction: “decrease your left elbow.”</text>
+      <text x="90" y="1065">one second of good form unlocks the</text>
+      <text x="90" y="1140">next expression in the vocabulary.</text>
+    </g>
+    <line x1="90" y1="1290" x2="1464" y2="1290" stroke="#263042" stroke-width="3"/>
+    <text x="90" y="1400" font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#e64ec5" letter-spacing="4">DELIBERATE PRACTICE</text>
+    <g font-family="system-ui,-apple-system,sans-serif" font-size="48" fill="#8a93a6">
+      <text x="90" y="1490">hours do not build skill; rehearsal at</text>
+      <text x="90" y="1558">the edge of ability with immediate,</text>
+      <text x="90" y="1626">specific feedback does (Ericsson 1993).</text>
+      <text x="90" y="1694" fill="#e8e3d5">the hint chip is the coach.</text>
+    </g>
+  </g>
+
+  <!-- ===================== card 3: REWARD ===================== -->
+  <g transform="translate(150,2820)">
+    <rect width="1554" height="1700" rx="30" fill="#12161f" stroke="#263042" stroke-width="4"/>
+    <!-- dopamine molecule -->
+    <g transform="translate(360,340)" stroke="#35d0c2" stroke-width="7" fill="none" stroke-linecap="round">
+      <polygon points="0,-105 91,-52 91,52 0,105 -91,52 -91,-52"/>
+      <circle cx="0" cy="0" r="62" stroke-opacity="0.5"/>
+      <line x1="91" y1="-52" x2="150" y2="-86"/>
+      <line x1="91" y1="52" x2="150" y2="86"/>
+      <text x="164" y="-74" font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#e8e3d5" stroke="none">OH</text>
+      <text x="164" y="112" font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#e8e3d5" stroke="none">OH</text>
+      <line x1="-91" y1="0" x2="-170" y2="0"/>
+      <line x1="-170" y1="0" x2="-226" y2="-46"/>
+      <text x="-292" y="-30" font-family="'SF Mono',Menlo,monospace" font-size="52" fill="#e64ec5" stroke="none">NH₂</text>
+    </g>
+    <text x="90" y="640" font-family="'SF Mono',Menlo,monospace" font-size="96" fill="#e8e3d5" letter-spacing="6">REWARD</text>
+    <text x="90" y="715" font-family="'SF Mono',Menlo,monospace" font-size="50" fill="#35d0c2">FLOW MODE</text>
+    <g font-family="system-ui,-apple-system,sans-serif" font-size="56" fill="#8a93a6">
+      <text x="90" y="840">an original synthesized track plays —</text>
+      <text x="90" y="915">no samples, nothing licensed. posture</text>
+      <text x="90" y="990">windows ride the beat: perfect ≥ 60% of</text>
+      <text x="90" y="1065">the window, combo multiplier ×2, the</text>
+      <text x="90" y="1140">puppet leads and you follow. dopamine</text>
+      <text x="90" y="1712" fill="#8a93a6" font-size="0"> </text>
+    </g>
+    <line x1="90" y1="1290" x2="1464" y2="1290" stroke="#263042" stroke-width="3"/>
+    <text x="90" y="1400" font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#e64ec5" letter-spacing="4">THE REWARD LOOP</text>
+    <g font-family="system-ui,-apple-system,sans-serif" font-size="48" fill="#8a93a6">
+      <text x="90" y="1490">phasic reward for better-than-expected</text>
+      <text x="90" y="1558">performance, silence for misses, and</text>
+      <text x="90" y="1626">the burst that expects the reward as</text>
+      <text x="90" y="1694" fill="#e8e3d5">the skill consolidates.</text>
+    </g>
+  </g>
+
+  <!-- ===================== card 4: MEMORY ===================== -->
+  <g transform="translate(1804,2820)">
+    <rect width="1554" height="1700" rx="30" fill="#12161f" stroke="#263042" stroke-width="4"/>
+    <g transform="translate(300,360)" stroke="#35d0c2" stroke-width="8" fill="none" stroke-linecap="round">
+      <circle cx="0" cy="0" r="120"/>
+      <polygon points="-26,-126 26,-126 0,-172" fill="#35d0c2" stroke="none"/>
+      <polygon points="-26,126 26,126 0,172" fill="#35d0c2" stroke="none"/>
+      <circle cx="0" cy="0" r="44" fill="#12161f"/>
+    </g>
+    <text x="90" y="640" font-family="'SF Mono',Menlo,monospace" font-size="96" fill="#e8e3d5" letter-spacing="6">MEMORY</text>
+    <text x="90" y="715" font-family="'SF Mono',Menlo,monospace" font-size="50" fill="#35d0c2">STUDIO MODE</text>
+    <g font-family="system-ui,-apple-system,sans-serif" font-size="56" fill="#8a93a6">
+      <text x="90" y="840">pose it joint by joint, capture key</text>
+      <text x="90" y="915">poses into a loop, export it as JSON.</text>
+      <text x="90" y="990">teach it a gesture once; it replays</text>
+      <text x="90" y="1065">without you — the circuit that lets</text>
+      <text x="90" y="1140">you ride a bike with no attention.</text>
+    </g>
+    <line x1="90" y1="1290" x2="1464" y2="1290" stroke="#263042" stroke-width="3"/>
+    <text x="90" y="1400" font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#e64ec5" letter-spacing="4">PROCEDURAL MEMORY</text>
+    <g font-family="system-ui,-apple-system,sans-serif" font-size="48" fill="#8a93a6">
+      <text x="90" y="1490">H.M. could not form new memories and</text>
+      <text x="90" y="1558">learned mirror-drawing faster every</text>
+      <text x="90" y="1626">day, while insisting he had never</text>
+      <text x="90" y="1694" fill="#e8e3d5">seen the task (Milner 1962).</text>
+    </g>
+  </g>
+
+  <!-- voice band -->
+  <g transform="translate(150,4650)">
+    <rect width="3208" height="230" rx="26" fill="#12161f" stroke="#35d0c2" stroke-opacity="0.5" stroke-width="3"/>
+    <text x="60" y="95" font-family="'SF Mono',Menlo,monospace" font-size="42" fill="#35d0c2" letter-spacing="6">PLUS A FIFTH: VOICE — THE DORSAL STREAM</text>
+    <text x="60" y="180" font-family="system-ui,-apple-system,sans-serif" font-size="50" fill="#e8e3d5">“do some wushu” · 打拳 · buat silat · வுஷு — heard words retrieved directly as motor programs, in four languages</text>
+  </g>
+
+  <!-- footer -->
+  <g font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#8a93a6">
+    <text x="150" y="4935">github.com/ttiramisu/sutd-wth-2026</text>
+    <text x="1754" y="4935" text-anchor="middle">HOMUNCULUS v1.0</text>
+    <text x="3358" y="4935" text-anchor="end">SUTD WTH 2026</text>
+  </g>
+</svg>

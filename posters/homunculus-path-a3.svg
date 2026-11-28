@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 3508 4961">
+  <!-- ============================================================
+       HOMUNCULUS — the path poster (A3, 300 dpi)
+       ============================================================ -->
+  <defs>
+    <radialGradient id="glow2" cx="0.5" cy="0.25" r="1">
+      <stop offset="0" stop-color="#1a2438"/>
+      <stop offset="0.55" stop-color="#0e1420"/>
+      <stop offset="1" stop-color="#0b0e14"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#35d0c2"/>
+    </marker>
+  </defs>
+
+  <rect width="3508" height="4961" fill="url(#glow2)"/>
+
+  <!-- header -->
+  <text x="1754" y="330" text-anchor="middle"
+        font-family="'SF Mono',Menlo,monospace" font-size="58"
+        letter-spacing="26" fill="#35d0c2">FROM YOUR BODY TO ITS MUSCLES</text>
+  <text x="1754" y="650" text-anchor="middle"
+        font-family="'SF Mono','Cascadia Code',Menlo,Consolas,monospace"
+        font-weight="800" font-size="300" letter-spacing="10" fill="#e8e3d5">THE DORSAL PATH</text>
+  <text x="1754" y="820" text-anchor="middle"
+        font-family="system-ui,-apple-system,'Segoe UI',sans-serif"
+        font-size="66" fill="#8a93a6">every hop a nervous structure, every number measured on the rig</text>
+
+  <!-- ===================== the flow ===================== -->
+  <g font-family="'SF Mono',Menlo,monospace">
+
+    <!-- 1 YOU -->
+    <g transform="translate(1154,980)">
+      <rect width="1200" height="230" rx="24" fill="#12161f" stroke="#e8e3d5" stroke-width="4"/>
+      <text x="60" y="100" font-size="64" fill="#e8e3d5" letter-spacing="6">YOU</text>
+      <text x="60" y="172" font-size="44" fill="#8a93a6">the teacher</text>
+      <g transform="translate(1010,115)" stroke="#e8e3d5" stroke-width="7" stroke-linecap="round" fill="none">
+        <circle cx="0" cy="-80" r="26"/>
+        <line x1="0" y1="-54" x2="0" y2="26"/>
+        <line x1="-34" y1="-16" x2="34" y2="-16"/>
+        <line x1="0" y1="26" x2="-26" y2="86"/>
+        <line x1="0" y1="26" x2="26" y2="86"/>
+      </g>
+    </g>
+    <line x1="1754" y1="1210" x2="1754" y2="1340" stroke="#35d0c2" stroke-width="6" marker-end="url(#arrow)"/>
+
+    <!-- 2 CAMERA -->
+    <g transform="translate(1154,1340)">
+      <rect width="1200" height="230" rx="24" fill="#12161f" stroke="#263042" stroke-width="4"/>
+      <text x="60" y="100" font-size="64" fill="#e8e3d5">CAMERA</text>
+      <text x="60" y="172" font-size="44" fill="#8a93a6">640×480 @ 30 fps — the eyes</text>
+      <g transform="translate(1010,110)" stroke="#35d0c2" stroke-width="6" fill="none">
+        <rect x="-50" y="-32" width="100" height="66" rx="12"/>
+        <circle cx="0" cy="0" r="18"/>
+        <rect x="-26" y="-46" width="52" height="14" rx="6"/>
+      </g>
+    </g>
+    <line x1="1754" y1="1570" x2="1754" y2="1700" stroke="#35d0c2" stroke-width="6" marker-end="url(#arrow)"/>
+
+    <!-- 3 MEDIAPIPE -->
+    <g transform="translate(1154,1700)">
+      <rect width="1200" height="280" rx="24" fill="#12161f" stroke="#263042" stroke-width="4"/>
+      <text x="60" y="100" font-size="64" fill="#e8e3d5">MEDIAPIPE POSE</text>
+      <text x="60" y="172" font-size="44" fill="#8a93a6">33 landmarks → 6 joint angles</text>
+      <text x="60" y="238" font-size="44" fill="#8a93a6">in the browser, on your GPU</text>
+      <g transform="translate(1010,160)" stroke="#35d0c2" stroke-width="5" stroke-linecap="round" fill="none">
+        <circle cx="0" cy="-90" r="12"/>
+        <line x1="0" y1="-78" x2="0" y2="8"/>
+        <line x1="0" y1="8" x2="-38" y2="-34"/>
+        <line x1="0" y1="8" x2="38" y2="-34"/>
+        <line x1="0" y1="8" x2="-26" y2="78"/>
+        <line x1="0" y1="8" x2="26" y2="78"/>
+        <g fill="#35d0c2" stroke="none">
+          <circle cx="-38" cy="-34" r="8"/><circle cx="38" cy="-34" r="8"/>
+          <circle cx="-26" cy="78" r="8"/><circle cx="26" cy="78" r="8"/>
+        </g>
+      </g>
+    </g>
+    <line x1="1754" y1="1980" x2="1754" y2="2110" stroke="#35d0c2" stroke-width="6" marker-end="url(#arrow)"/>
+
+    <!-- 4 CONTROL ROOM -->
+    <g transform="translate(1154,2110)">
+      <rect width="1200" height="280" rx="24" fill="#12161f" stroke="#e64ec5" stroke-opacity="0.6" stroke-width="4"/>
+      <text x="60" y="100" font-size="64" fill="#e8e3d5">THE CONTROL ROOM</text>
+      <text x="60" y="172" font-size="44" fill="#8a93a6">React app · mirror learn flow voice</text>
+      <text x="60" y="238" font-size="44" fill="#8a93a6">eases your angles — cerebellum №1</text>
+      <g transform="translate(1010,140)" stroke="#e64ec5" stroke-width="6" fill="none">
+        <rect x="-44" y="-34" width="88" height="68" rx="10"/>
+        <line x1="-44" y1="-16" x2="44" y2="-16"/>
+        <circle cx="-32" cy="-25" r="4" fill="#e64ec5"/>
+      </g>
+    </g>
+    <line x1="1754" y1="2390" x2="1754" y2="2520" stroke="#35d0c2" stroke-width="6" marker-end="url(#arrow)"/>
+
+    <!-- 5 WEB SERIAL -->
+    <g transform="translate(1154,2520)">
+      <rect width="1200" height="360" rx="24" fill="#12161f" stroke="#35d0c2" stroke-width="4"/>
+      <text x="60" y="100" font-size="64" fill="#e8e3d5">WEB SERIAL · 115200 8N1</text>
+      <text x="60" y="172" font-size="44" fill="#8a93a6">the longest axon, ASCII:</text>
+      <rect x="60" y="210" width="780" height="110" rx="14" fill="#05070c" stroke="#263042" stroke-width="3"/>
+      <text x="450" y="283" text-anchor="middle" font-size="56" fill="#35d0c2">90,88,45,120,10,170</text>
+    </g>
+    <line x1="1754" y1="2880" x2="1754" y2="3010" stroke="#35d0c2" stroke-width="6" marker-end="url(#arrow)"/>
+
+    <!-- 6 ESP32 -->
+    <g transform="translate(1154,3010)">
+      <rect width="1200" height="360" rx="24" fill="#12161f" stroke="#263042" stroke-width="4"/>
+      <text x="60" y="100" font-size="64" fill="#e8e3d5">ESP32-S3-WROOM-1</text>
+      <text x="60" y="172" font-size="44" fill="#8a93a6">the brainstem — parse, supervise,</text>
+      <text x="60" y="238" font-size="44" fill="#8a93a6">keep the beat · cerebellum №2</text>
+      <g transform="translate(1010,190)" stroke="#e8e3d5" stroke-width="5" fill="none">
+        <rect x="-46" y="-46" width="92" height="92" rx="10"/>
+        <text x="-34" y="-12" font-size="36" fill="#e8e3d5" stroke="none">S3</text>
+        <line x1="-46" y1="18" x2="46" y2="18"/>
+        <line x1="-46" y1="32" x2="46" y2="32"/>
+      </g>
+    </g>
+    <line x1="1754" y1="3370" x2="1754" y2="3500" stroke="#35d0c2" stroke-width="6" marker-end="url(#arrow)"/>
+
+    <!-- 7 PCA9685 -->
+    <g transform="translate(1154,3500)">
+      <rect width="1200" height="360" rx="24" fill="#12161f" stroke="#263042" stroke-width="4"/>
+      <text x="60" y="100" font-size="64" fill="#e8e3d5">PCA9685 · SPINAL CORD</text>
+      <text x="60" y="172" font-size="44" fill="#8a93a6">I²C @ 400 kHz in · 50 Hz PWM out</text>
+      <text x="60" y="238" font-size="44" fill="#8a93a6">fires only the joints that moved</text>
+      <g transform="translate(1010,190)" stroke="#35d0c2" stroke-width="5" fill="none">
+        <rect x="-50" y="-46" width="100" height="92" rx="10"/>
+        <line x1="-30" y1="-46" x2="-30" y2="-70"/>
+        <line x1="0" y1="-46" x2="0" y2="-70"/>
+        <line x1="30" y1="-46" x2="30" y2="-70"/>
+      </g>
+    </g>
+    <line x1="1754" y1="3860" x2="1754" y2="3990" stroke="#35d0c2" stroke-width="6" marker-end="url(#arrow)"/>
+
+    <!-- 8 SERVOS -->
+    <g transform="translate(1154,3990)">
+      <rect width="1200" height="290" rx="24" fill="#12161f" stroke="#e8e3d5" stroke-width="4"/>
+      <text x="60" y="100" font-size="64" fill="#e8e3d5">SIX MUSCLES</text>
+      <text x="60" y="172" font-size="44" fill="#8a93a6">2 per arm · 1 per leg —</text>
+      <text x="60" y="238" font-size="44" fill="#8a93a6">500–2500 µs: the body moves</text>
+    </g>
+  </g>
+
+  <!-- ===================== left rail ===================== -->
+  <g font-family="'SF Mono',Menlo,monospace" font-size="42" fill="#8a93a6">
+    <text x="150" y="1160" fill="#e64ec5" font-size="50" letter-spacing="8">WHAT IT IS</text>
+    <text x="150" y="1130" font-size="0"> </text>
+    <text x="150" y="1170" font-size="0"> </text>
+    <text x="150" y="1230">the teacher</text>
+    <text x="150" y="1520">the eyes</text>
+    <text x="150" y="1880">visual cortex +</text>
+    <text x="150" y="1940">association</text>
+    <text x="150" y="2290">prefrontal intent,</text>
+    <text x="150" y="2350">association</text>
+    <text x="150" y="2700" fill="#35d0c2">corticospinal</text>
+    <text x="150" y="2760" fill="#35d0c2">tract — the</text>
+    <text x="150" y="2820" fill="#35d0c2">longest axon</text>
+    <text x="150" y="3190">the brainstem:</text>
+    <text x="150" y="3250">it never sleeps</text>
+    <text x="150" y="3680">spinal cord +</text>
+    <text x="150" y="3740">motor neurons</text>
+    <text x="150" y="4170" fill="#e8e3d5">the muscles —</text>
+    <text x="150" y="4230" fill="#e8e3d5">and the skeleton</text>
+  </g>
+
+  <!-- ===================== right rail: latency ===================== -->
+  <g font-family="'SF Mono',Menlo,monospace" font-size="42" fill="#8a93a6">
+    <text x="3358" y="1170" text-anchor="end" fill="#35d0c2" font-size="50" letter-spacing="8">HOW LONG</text>
+    <text x="3358" y="1330" text-anchor="end">your move</text>
+    <text x="3358" y="1600" text-anchor="end">33 ms / frame</text>
+    <text x="3358" y="1970" text-anchor="end">20–40 ms</text>
+    <text x="3358" y="2400" text-anchor="end">τ = 140 ms easing</text>
+    <text x="3358" y="2830" text-anchor="end">~10 ms</text>
+    <text x="3358" y="3320" text-anchor="end">τ = 180 ms easing</text>
+    <text x="3358" y="3810" text-anchor="end">&lt; 1 ms / joint</text>
+    <text x="3358" y="4170" text-anchor="end" fill="#35d0c2">~300–400 ms total:</text>
+    <text x="3358" y="4230" text-anchor="end" fill="#35d0c2">inside the window</text>
+    <text x="3358" y="4290" text-anchor="end" fill="#35d0c2">where a copy still</text>
+    <text x="3358" y="4350" text-anchor="end" fill="#35d0c2">feels live</text>
+  </g>
+
+  <!-- bottom note -->
+  <g transform="translate(150,4480)">
+    <rect width="3208" height="200" rx="26" fill="#12161f" stroke="#35d0c2" stroke-opacity="0.5" stroke-width="3"/>
+    <text x="60" y="90" font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#35d0c2" letter-spacing="6">SAFETY, BUILT IN</text>
+    <text x="60" y="160" font-family="system-ui,-apple-system,sans-serif" font-size="48" fill="#e8e3d5">servo power never from the ESP32 · all grounds common · 470 µF bulk capacitance · BOOT = the faint reflex</text>
+  </g>
+
+  <!-- footer -->
+  <g font-family="'SF Mono',Menlo,monospace" font-size="44" fill="#8a93a6">
+    <text x="150" y="4935">github.com/ttiramisu/sutd-wth-2026</text>
+    <text x="1754" y="4935" text-anchor="middle">HOMUNCULUS v1.0</text>
+    <text x="3358" y="4935" text-anchor="end">SUTD WTH 2026</text>
+  </g>
+</svg>
