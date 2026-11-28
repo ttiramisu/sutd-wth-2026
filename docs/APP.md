@@ -89,6 +89,24 @@ on t ≥ routine.seconds:
 
 ## 5. The modules that matter
 
+### `voice.js` + `useVoiceCommands.js` — the dorsal stream
+
+The browser's Web Speech recognizer transcribes the mic continuously (Chrome/Edge — the same Chromium requirement as Web Serial). `matchCommand()` maps word-boundary patterns (English and 中文) to one of `COMMANDS`. The VoiceScreen turns a matched command into a performance, an expression, or a device reflex:
+
+```
+"do some wushu"  →  performance 'taiji-quan'   (performances.js, 18 moves)
+"hello"          →  performance 'greeting'
+"thinker"        →  expression 'thinker'
+"relax"          →  serial.relax()  (the faint)
+"stop"           →  player.stop()
+```
+
+**Privacy note (displayed on the VoiceScreen):** Chromium's speech recognition is cloud-assisted — the transcript audio leaves the machine to Google's servers. Nothing else in the app does. The mic is only active while the VOICE screen is mounted and listening is on.
+
+### `performances.js` — the motor programs
+
+A performance is `{ name, subtitle, steps: [{ label, dur, pose }] }` — keyframes in rig-convention angles. The Taiji Quan form is an original 18-move choreography written for the marionette's four arm DOF + two hip swings (part the wild horse's mane, cloud hands, brush knee and twist step, single whip, repulse the monkey, grasp the bird's tail, closing salute). Total runtime ~29 s, paced slow like silk reeling.
+
 ### `rig.js` — the anatomical model
 
 The joint table (`JOINTS`) fixes the protocol order: `[leftShoulder, rightShoulder, leftElbow, rightElbow, leftHip, rightHip]`. `anglesFromPoints()` turns MediaPipe's 33 landmarks into six **interior joint angles** (angle at the middle landmark of a triplet, e.g. shoulder-elbow-wrist). Interior angles are invariant to body size and distance from the camera — the property the whole scoring system is built on.
