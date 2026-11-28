@@ -28,6 +28,7 @@ The project is built around one question from cognitive science: **what is the s
 | **LEARN** | Practice the expression vocabulary (The Thinker, Eureka!, Applause…) with per-joint feedback and a one-second streak to advance. | Deliberate practice with immediate, specific feedback — how every human skill is actually built. |
 | **FLOW** | Perform a routine to an original synthesized track; posture windows are judged perfect/good/miss with a combo multiplier; the puppet leads each move. | The reward loop: dopamine-laced reinforcement that consolidates motor learning. |
 | **STUDIO** | Pose the puppet joint-by-joint with sliders, capture key poses into sequences, loop them, export them as JSON. | Procedural memory: once shown, the body remembers — the circuit that lets you ride a bike. |
+| **VOICE** | Say "do some wushu" and the puppet runs its Taiji Quan slow form (18 moves). Also: greet, think, eureka, relax, center, stop. English and 中文 both understood. | The dorsal stream: heard words retrieved directly as motor programs — "do as I say." |
 | **RECALL** | Local leaderboards per routine. | Memory consolidation — what got rehearsed got remembered. |
 | **OPTIONS** | Live serial console, per-joint trims (persisted in the device's flash), mirror flag, smoothing, synth volume. | Proprioception: the body's self-model, tuned and re-tuned. |
 

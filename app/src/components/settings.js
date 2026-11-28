@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS = {
   swapLR: true, // puppet mirrors you: your right drives its left
   volume: 0.8, // synth + UI sfx volume 0..1
   smoothTauMs: 140, // display-puppet easing time constant
+  voiceLang: 'en-US', // speech recognition language
 };
 
 export function loadSettings() {

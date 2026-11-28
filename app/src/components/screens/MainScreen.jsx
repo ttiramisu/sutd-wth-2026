@@ -12,6 +12,7 @@ const MODES = [
   { id: 'learn', title: 'LEARN', note: 'practice the expression vocabulary', tag: 'deliberate practice' },
   { id: 'flow', title: 'FLOW', note: 'perform routines to a synth beat', tag: 'reward loop' },
   { id: 'studio', title: 'STUDIO', note: 'pose it, record it, replay it forever', tag: 'procedural memory' },
+  { id: 'voice', title: 'VOICE', note: 'heard words become motor programs', tag: 'dorsal stream' },
   { id: 'leaderboard', title: 'RECALL', note: 'local high scores', tag: 'memory consolidation' },
   { id: 'options', title: 'OPTIONS', note: 'link, calibrate, tune the body', tag: 'proprioception' },
 ];

@@ -15,6 +15,7 @@ import LearnScreen from './components/screens/LearnScreen.jsx';
 import SelectScreen from './components/screens/SelectScreen.jsx';
 import FlowScreen from './components/screens/FlowScreen.jsx';
 import StudioScreen from './components/screens/StudioScreen.jsx';
+import VoiceScreen from './components/screens/VoiceScreen.jsx';
 import LeaderboardScreen from './components/screens/LeaderboardScreen.jsx';
 import OptionsScreen from './components/screens/OptionsScreen.jsx';
 
@@ -56,6 +57,9 @@ function Shell() {
       break;
     case 'studio':
       body = <StudioScreen onExit={exit} />;
+      break;
+    case 'voice':
+      body = <VoiceScreen onExit={exit} />;
       break;
     case 'leaderboard':
       body = <LeaderboardScreen onExit={exit} />;

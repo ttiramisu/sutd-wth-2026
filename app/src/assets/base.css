@@ -1330,3 +1330,158 @@ input:focus {
     overflow-x: auto;
   }
 }
+
+/* ---------------- shared error text ---------------- */
+
+.err {
+  color: var(--bad);
+  margin: 0;
+}
+
+/* ---------------- voice mode ---------------- */
+
+.voice-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(320px, 1.2fr) minmax(270px, 1fr);
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.voice-mic-panel,
+.voice-stage-panel,
+.voice-command-panel {
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.lang-select {
+  margin-left: auto;
+}
+
+.transcript-display {
+  min-height: 96px;
+  background: var(--ink-2);
+  border: 1px solid var(--line-solid);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.transcript-display .final {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--bone);
+}
+
+.transcript-interim {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--dim);
+  font-style: italic;
+}
+
+.heard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.heard-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+
+.heard-cmd {
+  color: var(--synapse);
+  white-space: nowrap;
+}
+
+.heard-none {
+  color: var(--dim);
+}
+
+.perf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid color-mix(in srgb, var(--synapse) 35%, transparent);
+  background: linear-gradient(180deg, var(--panel), var(--ink-2));
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.perf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.perf-head h3 {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.perf-head span {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.perf-label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--amber);
+}
+
+.command-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--line-solid);
+  border-radius: 10px;
+  padding: 8px 11px;
+}
+
+.command-phrase {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--bone);
+}
+
+.command-desc {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+}
+
+@media (max-width: 1100px) {
+  .voice-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .voice-command-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 800px) {
+  .voice-grid {
+    grid-template-columns: 1fr;
+  }
+}
