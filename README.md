@@ -2,7 +2,7 @@
 
 **A marionette with a borrowed mind — an interactive study of human intelligence, in six joints.**
 
-Homunculus is a small humanoid puppet: two servos in each arm (shoulder + elbow), one in each leg (hip), hung from a beam like a marionette and driven by a **PCA9685** over I²C from an **ESP32-S3-WROOM-1**. It has no mind of its own. Every movement it makes is a faithful, live copy of a human's — your joint angles are read by a webcam, streamed over Web Serial at 115200 baud, eased twice (once in the browser, once on the microcontroller), and fired as 50 Hz PWM down six "nerves" into its muscles. peter jones
+Homunculus is a small humanoid puppet: two servos in each arm (shoulder + elbow), one in each leg (hip), hung from a beam like a marionette and driven by a **PCA9685** over I²C from an **ESP32-S3-WROOM-1**. It has no mind of its own. Every movement it makes is a faithful, live copy of a human's — your joint angles are read by a webcam, streamed over Web Serial at 115200 baud, eased twice (once in the browser, once on the microcontroller), and fired as 50 Hz PWM down six "nerves" into its muscles. 
 
 The project is built around one question from cognitive science: **what is the simplest machine that can learn movement the way a human does — by watching, imitating, practicing, and rehearsing?**
 
