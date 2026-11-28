@@ -1,4 +1,4 @@
-# Homunculus — firmware (ESP32-S3 “brainstem”)
+# Homunculus — firmware (ESP32 “brainstem”)
 
 PlatformIO build. For the Arduino IDE version of this same firmware, see
 [`../firmware-arduino`](../firmware-arduino) — it mirrors this folder
@@ -10,7 +10,7 @@ kept in code comments throughout:
 
 | Nervous system | Here |
 |---|---|
-| brainstem | ESP32-S3-WROOM-1: command parsing + supervision (`src/main.cpp`, `src/protocol.*`) |
+| brainstem | ESP32-WROOM-32 (or S3): command parsing + supervision (`src/main.cpp`, `src/protocol.*`) |
 | spinal cord / motor neurons | PCA9685 over I²C, 16-ch 50 Hz PWM (`src/servo_driver.*`) |
 | muscles / skeleton | 6 servos on the puppet frame — 2 per arm, 1 per leg (`src/joints.*` easing) |
 | cerebellum | exponential easing toward commanded targets, error-free arrival |
@@ -28,15 +28,17 @@ pio run -t upload        # build + flash over the board's USB port
 pio device monitor       # 115200 8N1 monitor (exit: Ctrl-])
 ```
 
-## Why ARDUINO_USB_CDC_ON_BOOT=1 (native USB CDC)
+## Two boards, two environments
 
-The web app talks **Web Serial**, which needs a USB CDC serial port.  With
-this flag, `Serial` becomes the ESP32-S3-WROOM-1's *native* USB-CDC port, so
-single-port carrier boards (no USB-UART bridge chip) work directly — the
-most common ESP32-S3 breakout situation.  UART0 users are not left out: the
-firmware mirrors every outbound line to `Serial0` (UART0, 115200 8N1) and
-feeds ONE shared line-parser from **both** streams, so a bridge on the
-classic UART0 pins behaves identically.
+| Env | Board | USB story |
+|---|---|---|
+| `[env:homunculus]` (default) | **ESP32-WROOM-32** (`esp32dev`) | No native USB — the web app's Web Serial link goes through the devkit's USB-UART bridge chip into UART0 (`Serial`). Nothing to configure. |
+| `[env:homunculus-s3]` | ESP32-S3 (e.g. WROOM-1) | `-DARDUINO_USB_CDC_ON_BOOT=1` makes `Serial` the native USB CDC port so single-port carrier boards work directly; every line is mirrored to `Serial0` (UART0). |
+
+`pio run` builds the default (WROOM-32) environment; the S3 variant is
+`pio run -e homunculus-s3`. `HMC_HAS_USB_CDC` in
+[`include/config.h`](include/config.h) switches the serial plumbing at
+compile time — the rest of the firmware is board-agnostic.
 
 ## Configuration
 
@@ -49,11 +51,12 @@ to rewire which servo hangs off which channel.
 
 ## Serial protocol v1 (summary)
 
-All lines are LF-terminated ASCII, 115200 8N1, on **both** `Serial` (USB
-CDC) and `Serial0` (UART0); every reply is emitted on both.  Verbs are
-case-insensitive; whitespace is tolerated; lines >64 chars are rejected
-(`# ERR line too long`).  Lines starting with `#` are app comments, ignored
-silently.
+All lines are LF-terminated ASCII, 115200 8N1. On boards with native USB CDC
+(S3), the line-parser feeds from **both** `Serial` (USB CDC) and `Serial0`
+(UART0) and every reply is emitted on both; the classic WROOM-32 has only
+`Serial` (UART0 through the bridge).  Verbs are case-insensitive; whitespace
+is tolerated; lines >64 chars are rejected (`# ERR line too long`).  Lines
+starting with `#` are app comments, ignored silently.
 
 | App → device | Meaning | Device → app |
 |---|---|---|
@@ -77,7 +80,7 @@ cd test && bash compile_check.sh
 Syntax-checks every `src/*.cpp` with
 `g++ -std=c++17 -fsyntax-only -Wall -Wextra -I test/mocks -I include`
 against the mock Arduino/PCA9685 headers; exits nonzero on *any* error **or
-warning*.  The mocks are for syntax checking only — they contain no logic.
+warning**.  The mocks are for syntax checking only — they contain no logic.
 
 ## Hardware gotchas (read before wiring)
 
@@ -86,18 +89,18 @@ warning*.  The mocks are for syntax checking only — they contain no logic.
   PCA9685's V+ terminal — never from the dev board's 3V3/5V pins — and tie
   grounds (servo supply, PCA9685, ESP32) together.  A 470–1000 µF bulk
   capacitor across servo power absorbs stall spikes; without it the
-  ESP32-S3 brown-outs and the USB port drops.
-- **Strapping pins.**  GPIO0 (BOOT), 3, 45 and 46 strap the ESP32-S3 at
-  reset.  Defaults here keep I²C on GPIO8/9, well clear of them; BOOT
-  (GPIO0) doubles as the “faint reflex” button, held LOW only at reset to
-  enter the bootloader.
+  ESP32 brown-outs and the USB port drops.
+- **Strapping pins.**  WROOM-32: GPIO0 (BOOT), 2, 5, 12, 15 strap at
+  reset.  ESP32-S3: GPIO0, 3, 45, 46.  Defaults keep I²C on GPIO8/9 (safe
+  on both) and BOOT (GPIO0) doubles as the “faint reflex” button, held
+  LOW only at reset to enter the bootloader.
 - **The PCA9685 is 3.3 V logic-safe**; the Adafruit breakout's I²C pull-ups
   (10 kΩ) are fine at 400 kHz on short runs.
-- **LED** is a plain digital LED on `LED_PIN 2` (NOT a WS2812; some S3
+- **LED** is a plain digital LED on `LED_PIN 2` (NOT a WS2812; some
   devkits wire an addressable RGB LED — if GPIO2 is used differently on
   your carrier board, set `LED_PIN -1`).
 - **Boot comportment.**  With `RELAXED_ON_BOOT false`, joints power up at
   neutral (90°) — physically attach horns at neutral to avoid a snap.
   Set `RELAXED_ON_BOOT true` to power up limp instead.
-- After flashing over native USB the port re-enumerates; if the web app
-  does not see it, press RESET and send `?` to fetch status.
+- After flashing, if the web app does not see the board, press RESET and
+  send `?` from the app's Options screen to fetch status.

@@ -8,7 +8,7 @@
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | **ESP32-S3-WROOM-1** dev board | Any S3 breakout works. Examples used in testing: DevKitC-1, Adafruit Feather ESP32-S3, generic WROOM-1 carrier boards. **Important:** the single-port WROOM-1 modules route USB-OTG through GPIO19/20 — see §5. |
+| 1 | **ESP32-WROOM-32** dev board | The rig's brainstem. Any classic ESP32 breakout works (DevKit v1, NodeMCU-32S, Wemos D1 R32...). An **ESP32-S3** also works — see §5 for the USB differences. |
 | 1 | **PCA9685** 16-channel PWM driver | The I²C one, 3.3 V logic-safe. Adafruit's breakout is the reference. Address `0x40` with jumpers open. |
 | 6 | **Hobby servos** | SG90-class 9 g (cheap, weak), MG90S (metal gear, ok), MG996R (big, needs 6 V, over here). Any analog servo in the 500–2500 µs range. Stereo-style plugs. |
 | 1 | **5 V ≥3 A supply** for servos | **Never power servos from the ESP32 3.3 V pin.** A bench supply or a 5 V 3 A USB-PD breakout works. |
@@ -23,17 +23,17 @@
 
 All pins are configurable in firmware: [`firmware/include/config.h`](../firmware/include/config.h). This is the default map.
 
-### 2.1 ESP32-S3 ↔ PCA9685 (the I²C "cord")
+### 2.1 ESP32 ↔ PCA9685 (the I²C "cord")
 
-| ESP32-S3 pin | Connects to | Function | Why this pin |
+| ESP32 pin | Connects to | Function | Why this pin |
 |---|---|---|---|
-| **GPIO8** | PCA9685 **SDA** | I²C data | The Arduino core's default SDA for the S3; a plain general-purpose pin away from all strapping pins |
-| **GPIO9** | PCA9685 **SCL** | I²C clock | Default SCL; same reasoning |
+| **GPIO8** | PCA9685 **SDA** | I²C data | Plain general-purpose pin, safe on both the WROOM-32 and the S3 |
+| **GPIO9** | PCA9685 **SCL** | I²C clock | Same reasoning |
 | **3V3** | PCA9685 **VCC** | Logic power | 3.3 V logic even on 5 V-tolerant boards; keeps thresholds matched |
 | **GND** | PCA9685 **GND** | Common ground | µC ground, not the servo supply ground alone — see §4.2 |
 | *(none)* | PCA9685 **V+** | Servo power | Goes to the **external 5 V supply**, not the ESP32 |
 
-> **Strapping pin warning.** GPIO0 (BOOT), 3, 45 and 46 are sampled at reset and strapping them can prevent boot. GPIO19/20 are USB D−/D+ on single-port S3 boards and must not be used. The default map (8/9) is deliberately clear of all of these. If you re-map I²C, re-check this table first.
+> **Strapping pin warning.** WROOM-32: GPIO0 (BOOT), 2, 5, 12 and 15 are sampled at reset — strapping them wrong can prevent boot. ESP32-S3: GPIO0, 3, 45, 46; and GPIO19/20 are USB D−/D+ on single-port S3 boards. The default map (8/9) is deliberately clear of all of these on both boards. If you re-map I²C, re-check this table first.
 
 ### 2.2 Servo ↔ PCA9685 channels (the joints, in protocol order)
 
@@ -129,12 +129,13 @@ SG90-class servos are 4.8–6 V. 5 V from a decent supply works. 6 V (a 4×AA Ni
 
 ---
 
-## 5. USB: the one gotcha that matters on the S3
+## 5. USB: the one gotcha that matters
 
-There are two kinds of ESP32-S3 boards:
+Which USB story you get depends on the board:
 
-- **DevKitC-style, two USB ports** ("UART" and "USB"). Web Serial works from the **USB** port (native USB-OTG). The firmware is built with `ARDUINO_USB_CDC_ON_BOOT 1` so `Serial` is the native USB; the UART bridge port also works (protocol is echoed to `Serial0` at the same baud).
-- **Single-port WROOM-1 modules** (GPIO19/20 wired to the connector). These are native-USB-only — which is exactly what Web Serial needs. No special handling.
+- **ESP32-WROOM-32** (the rig's board): no native USB. The devkit's USB-UART bridge chip (CP2102/CH340/FTDI) enumerates as a serial port and the firmware speaks through it — Web Serial works from the bridge with zero configuration.
+- **ESP32-S3, DevKitC-style, two USB ports** ("UART" and "USB"): Web Serial works from either. The S3 build has `ARDUINO_USB_CDC_ON_BOOT=1` so `Serial` is the native USB; the bridge port sees the same protocol on `Serial0`.
+- **ESP32-S3 single-port WROOM-1 modules** (GPIO19/20 wired to the connector): native-USB-only — exactly what Web Serial needs. No special handling.
 
 Web Serial requires a Chromium-family browser (Chrome, Edge, Brave, Opera) on a desktop OS, on a secure context (`http://localhost` counts). Safari and Firefox do not implement `navigator.serial`.
 

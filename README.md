@@ -2,13 +2,13 @@
 
 **A marionette with a borrowed mind — an interactive study of human intelligence, in six joints.**
 
-Homunculus is a small humanoid puppet: two servos in each arm (shoulder + elbow), one in each leg (hip), hung from a beam like a marionette and driven by a **PCA9685** over I²C from an **ESP32-S3-WROOM-1**. It has no mind of its own. Every movement it makes is a faithful, live copy of a human's — your joint angles are read by a webcam, streamed over Web Serial at 115200 baud, eased twice (once in the browser, once on the microcontroller), and fired as 50 Hz PWM down six "nerves" into its muscles. 
+Homunculus is a small humanoid puppet: two servos in each arm (shoulder + elbow), one in each leg (hip), hung from a beam like a marionette and driven by a **PCA9685** over I²C from an **ESP32-WROOM-32** (an ESP32-S3 variant is also supported). It has no mind of its own. Every movement it makes is a faithful, live copy of a human's — your joint angles are read by a webcam, streamed over Web Serial at 115200 baud, eased twice (once in the browser, once on the microcontroller), and fired as 50 Hz PWM down six "nerves" into its muscles. 
 
 The project is built around one question from cognitive science: **what is the simplest machine that can learn movement the way a human does — by watching, imitating, practicing, and rehearsing?**
 
 ```
   ┌────────────────┐   webcam    ┌──────────────────┐   Web Serial   ┌───────────────┐
-  │      YOU       │──────────►  │    BROWSER APP   │──────────────► │   ESP32-S3    │
+  │      YOU       │──────────►  │    BROWSER APP   │──────────────► │     ESP32      │
   │  (the teacher) │  MediaPipe  │  mirror · learn ·│   115200 8N1   │   (brainstem) │
   └────────────────┘  pose model │  flow · studio   │                └───────┬───────┘
                                  └──────────────────┘                        │ I²C @ 400 kHz
@@ -48,7 +48,7 @@ homunculus/
 │       ├── synth.js               WebAudio engine (kick/hat/snare/clap/bass/pluck)
 │       ├── scoring.js             tolerance-band scoring shared by learn + flow
 │       └── screens/               main, mirror, learn, select, flow, studio, …
-├── firmware/       PlatformIO (Arduino) project for the ESP32-S3
+├── firmware/       PlatformIO (Arduino) project for the ESP32-WROOM-32 (+ S3 env)
 │   ├── include/config.h           ALL user-configurable pins & constants
 │   └── src/                       brainstem, protocol, joints, servo driver, calib
 ├── docs/
@@ -67,15 +67,16 @@ homunculus/
 
 Arduino IDE ([`firmware-arduino/`](firmware-arduino)): open the sketch
 [`firmware-arduino/homunculus`](firmware-arduino/homunculus), set **Tools →
-Board → ESP32S3 Dev Module** and **Tools → USB CDC On Boot → Enabled**, install
-the *Adafruit PWM Servo Driver Library* from the Library Manager, then Upload.
+Board → ESP32 Dev Module** (the WROOM-32), install the *Adafruit PWM Servo
+Driver Library* from the Library Manager, then Upload. On an ESP32-S3 use
+*ESP32S3 Dev Module* + **USB CDC On Boot → Enabled** instead.
 
 VS Code + PlatformIO ([`firmware/`](firmware)):
 
 ```bash
 cd firmware
 python3 -m venv .venv && .venv/bin/pip install platformio   # or install the VS Code extension
-.venv/bin/pio run                                           # compiles for esp32-s3-devkitc-1
+.venv/bin/pio run                                           # compiles for esp32dev (WROOM-32)
 .venv/bin/pio run --target upload                           # flash over USB
 .venv/bin/pio device monitor                                # see the boot line
 ```
@@ -136,6 +137,6 @@ Open the app → **Options → connect puppet** → put the ESP32 on its beam, p
 
 ## Credits & license
 
-Firmware: Arduino framework on the ESP32-S3, Adafruit PWM Servo Driver library, Preferences (NVS). App: React, Vite, MediaPipe Tasks Vision, Web Serial, Web Audio. The pose model (`pose_landmarker_lite.task`) is Google's MediaPipe model, vendored for offline use under its own terms.
+Firmware: Arduino framework on the ESP32-WROOM-32, Adafruit PWM Servo Driver library, Preferences (NVS). App: React, Vite, MediaPipe Tasks Vision, Web Serial, Web Audio. The pose model (`pose_landmarker_lite.task`) is Google's MediaPipe model, vendored for offline use under its own terms.
 
 Code in this repository is released under the MIT license — see [`LICENSE`](LICENSE).

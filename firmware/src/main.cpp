@@ -108,9 +108,14 @@ void pollButton(unsigned long now) {
 }  // namespace
 
 void setup() {
-  // Both mouths of the brainstem, same 8N1 baud.
+  // The brainstem's mouth(s): on native-USB chips (S3/S2/C3 with
+  // ARDUINO_USB_CDC_ON_BOOT), Serial = USB CDC and Serial0 = UART0 (the
+  // devkit's bridge port). Classic WROOM-32 has no native USB; Serial IS
+  // UART0 through the bridge, and Serial0 doesn't exist.
   Serial.begin(SERIAL_BAUD);
+#if HMC_HAS_USB_CDC
   Serial0.begin(SERIAL_BAUD);
+#endif
 
 #if LED_PIN >= 0
   pinMode(LED_PIN, OUTPUT);

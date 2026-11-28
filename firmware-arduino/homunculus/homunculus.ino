@@ -1,27 +1,26 @@
 // =============================================================================
-//  homunculus.ino — Arduino IDE entry point
+//  homunculus.ino — Homunculus brainstem (Arduino IDE)
 //
-//  Open the folder `firmware-arduino/homunculus` in Arduino IDE 2.x.
+//  The ESP32 is the brainstem: it parses commands (protocol), supervises
+//  the PCA9685 "spinal cord" (retry while missing), schedules the cerebellar
+//  easing tick (joints), and owns two simple reflexes:
+//    - LED heartbeat (slow = running, off = relaxed/fainted, fast = fault)
+//    - BOOT button "faint reflex" (falling edge toggles relaxed ↔ running)
 //
-//  Tools menu (one-time setup):
-//    Board:     “esp32” → “ESP32S3 Dev Module”
-//    USB CDC On Boot:   “Enabled”   ← REQUIRED: makes `Serial` the native
-//                                      USB port so Web Serial (the app) works
-//    Flash Size:        “4MB” (default; match your module if it differs)
-//    PSRAM:             “Disabled” (default)
-//    Port:              the native USB port after flashing
+//  Deterministic and non-blocking: fixed schedule via millis(), no delay(),
+//  no RTOS tasks, no dynamic allocation, Arduino loop() only.
 //
-//  Library (Sketch → Include Library → Manage Libraries):
-//    “Adafruit PWM Servo Driver Library” (installs Adafruit BusIO too)
+//  ARDUINO IDE SETTINGS (Tools menu):
+//    ESP32-WROOM-32 (default rig board): Board "ESP32 Dev Module".
+//      The web app's Web Serial link goes through the devkit's USB-UART
+//      bridge into UART0 (Serial). No extra settings needed.
+//    ESP32-S3 variant: Board "ESP32S3 Dev Module", USB CDC On Boot
+//      "Enabled" — makes `Serial` the native USB port (see config.h's
+//      HMC_HAS_USB_CDC, which switches the serial plumbing for you).
 //
-//  The PlatformIO tree in ../firmware is the canonical source; this folder
-//  mirrors it for Arduino IDE users.  Keep them in sync.
+//  Library: "Adafruit PWM Servo Driver Library" (+ Adafruit BusIO).
 //
-//  Behavior: parses serial commands (protocol.*), supervises the PCA9685
-//  "spinal cord" (retry while missing), drives the cerebellar easing tick
-//  (joints.*), the LED heartbeat (slow = running, off = fainted, fast =
-//  fault) and the BOOT button "faint reflex".  Deterministic, non-blocking:
-//  fixed schedule via millis(), no delay(), no RTOS tasks, no allocation.
+//  The PlatformIO tree in ../firmware is canonical; this mirrors it.
 // =============================================================================
 
 #include <stdio.h>
@@ -121,9 +120,14 @@ void pollButton(unsigned long now) {
 }  // namespace
 
 void setup() {
-  // Both mouths of the brainstem, same 8N1 baud.
+  // The brainstem's mouth(s): on native-USB chips (S3/S2/C3 with
+  // ARDUINO_USB_CDC_ON_BOOT), Serial = USB CDC and Serial0 = UART0 (the
+  // devkit's bridge port). Classic WROOM-32 has no native USB; Serial IS
+  // UART0 through the bridge, and Serial0 doesn't exist.
   Serial.begin(SERIAL_BAUD);
+#if HMC_HAS_USB_CDC
   Serial0.begin(SERIAL_BAUD);
+#endif
 
 #if LED_PIN >= 0
   pinMode(LED_PIN, OUTPUT);

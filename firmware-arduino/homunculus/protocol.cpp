@@ -62,12 +62,14 @@ uint8_t mirrorIndex(uint8_t joint) {
 
 // ---- emission -----------------------------------------------------------------
 
-// One line, bare LF, on both streams.
+// One line, bare LF, on both streams (native-USB chips only have two).
 void emitLine(const char* line) {
   Serial.print(line);
   Serial.print('\n');
+#if HMC_HAS_USB_CDC
   Serial0.print(line);
   Serial0.print('\n');
+#endif
 }
 
 // ---- command handlers ----------------------------------------------------------
@@ -318,6 +320,7 @@ void poll() {
     }
     feed((char)c);
   }
+#if HMC_HAS_USB_CDC
   while (Serial0.available() > 0) {
     const int c = Serial0.read();
     if (c < 0) {
@@ -325,6 +328,7 @@ void poll() {
     }
     feed((char)c);
   }
+#endif
 }
 
 void emitStatus() {

@@ -43,6 +43,19 @@
 // recommends 27000000; per-chip variance is what the T trims compensate).
 #define PCA9685_OSC_HZ 27000000
 
+// ---- USB CDC (native USB) -------------------------------------------
+// ESP32-S3/S2/C3: with ARDUINO_USB_CDC_ON_BOOT=1, `Serial` becomes the
+// native USB CDC port (the one the web app opens via Web Serial) and
+// `Serial0` is UART0 (the bridge port on two-port devkits).
+// Classic ESP32-WROOM-32: NO native USB. `Serial` IS UART0 through the
+// devkit's USB-UART bridge chip; the web app talks through the bridge.
+// Serial0 doesn't exist there, so the protocol code guards its use.
+#if defined(ARDUINO_USB_CDC_ON_BOOT) && ARDUINO_USB_CDC_ON_BOOT
+#define HMC_HAS_USB_CDC 1
+#else
+#define HMC_HAS_USB_CDC 0
+#endif
+
 // ---- Status LED / reflex button -----------------------------------------------
 #define LED_PIN    2    // plain digital LED (NOT WS2812); -1 to disable
 #define BUTTON_PIN 0    // BOOT button, active LOW (INPUT_PULLUP); -1 to disable

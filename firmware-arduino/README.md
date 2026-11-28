@@ -9,16 +9,17 @@ copy here if you keep both).
 
 1. Open **`firmware-arduino/homunculus`** as a sketch (File → Open → pick
    `homunculus.ino`; the folder is the sketch).
-2. **Tools → Board → esp32 → ESP32S3 Dev Module.**
-3. **Tools → USB CDC On Boot → Enabled.** ← This is the one setting that
-   matters: without it, `Serial` is UART0 and the web app's Web Serial link
-   needs the native USB port.
-4. Install the library (one time): **Tools → Manage Libraries** → search
+2. **Tools → Board → esp32 → ESP32 Dev Module.** ← for the ESP32-WROOM-32
+   on the rig. The web app's Web Serial link goes through the devkit's
+   USB-UART bridge into UART0 — no extra settings needed. (On an ESP32-S3
+   instead use *ESP32S3 Dev Module* and set **USB CDC On Boot → Enabled**;
+   `HMC_HAS_USB_CDC` in `config.h` switches the plumbing.)
+3. Install the library (one time): **Tools → Manage Libraries** → search
    *“Adafruit PWM Servo Driver”* → Install (accept the *Adafruit BusIO*
    dependency).
-5. Plug the ESP32-S3 by its native USB port → **Tools → Port** → select it.
-6. **Sketch → Upload.**
-7. Open the Serial Monitor at **115200 baud**:
+4. Plug the ESP32 by its USB port → **Tools → Port** → select it.
+5. **Sketch → Upload.**
+6. Open the Serial Monitor at **115200 baud**:
 
    ```
    # HOMUNCULUS fw=1.0.0 joints=6 mirror=0 trims=0,0,0,0,0,0 pca9685=ok
