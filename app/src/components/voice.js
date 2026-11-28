@@ -34,7 +34,7 @@ export const COMMANDS = [
       /\bta[iy]\s?chi\b/i,
       /\bkung\s?fu\b/i,
       /\bmartial\s+arts?\b/i,
-      /武术|功夫|太极/,
+      /武术|功夫|太极|打拳/,
       /\bsilat\b/i,
       /\bseni\s+(mempertahankan\s+diri|bela\s+diri)\b/i,
       /வுஷு|குங்ஃபு|சிலம்பம்|தைச்சி/,
@@ -51,7 +51,7 @@ export const COMMANDS = [
       /\bhello\b/i,
       /\bhi\b/i,
       /\bwave\b/i,
-      /你好|问好/,
+      /你好|问好|哈啰|哈罗|喂/,
       /\b(apa\s+khabar|salam|selamat)\b/i,
       /வணக்கம்|ஹலோ/,
     ],
@@ -61,7 +61,14 @@ export const COMMANDS = [
     id: 'thinker',
     label: 'think',
     phrases: ['thinker', 'berfikir', 'யோசி'],
-    patterns: [/\bthink(er)?\b/i, /沉思|思考/, /fikir|pemikir/i, /நினை|யோசி|சிந்தி/],
+    patterns: [
+      /\bthink(er)?\b/i,
+      // 听课 is how Chrome's zh recognizer transcribes the *sound*
+      // of English "thinker" spoken into a Chinese-language session.
+      /思考|沉思|听课|思想家/,
+      /fikir|pemikir/i,
+      /நினை|யோசி|சிந்தி/,
+    ],
     action: { type: 'expression', id: 'thinker' },
   },
   {
@@ -71,7 +78,9 @@ export const COMMANDS = [
     patterns: [
       /\beureka\b/i,
       /\binsight\b/i,
-      /灵感|顿悟/,
+      // 有了 (yǒu le) is the natural Chinese "got it!"; 尤里卡 is
+      // the phonetic transcription of "eureka".
+      /灵感|顿悟|有了|尤里卡/,
       /\b(terjumpa|inspirasi|idea\s+baru)\b/i,
       /கிடைத்த|ஐடியா/,
     ],
@@ -113,7 +122,7 @@ export const COMMANDS = [
       /\bhalt\b/i,
       /\bfreeze\b/i,
       /\benough\b/i,
-      /停/,
+      /停|别动/,
       /\b(berhenti|henti|jangan|cukup)\b/i,
       /நிறுத்து|நில்லு|போதும்/,
     ],

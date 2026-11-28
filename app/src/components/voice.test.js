@@ -62,10 +62,23 @@ describe('matchCommand — 中文', () => {
   it('matches mandarin utterances', () => {
     expect(matchCommand('来一段武术')?.id).toBe('taiji');
     expect(matchCommand('打太极')?.id).toBe('taiji');
+    expect(matchCommand('打拳')?.id).toBe('taiji');
     expect(matchCommand('你好呀')?.id).toBe('greet');
+    expect(matchCommand('哈啰')?.id).toBe('greet');
     expect(matchCommand('放松一下')?.id).toBe('relax');
     expect(matchCommand('停')?.id).toBe('stop');
+    expect(matchCommand('别动')?.id).toBe('stop');
     expect(matchCommand('归位')?.id).toBe('neutral');
+    expect(matchCommand('有了')?.id).toBe('eureka');
+    expect(matchCommand('尤里卡')?.id).toBe('eureka');
+  });
+
+  it('matches how the zh recognizer transcribes english words', () => {
+    // Chrome's zh-CN session turns english "thinker" into 听课 —
+    // that IS the thinker command in a chinese-mode session.
+    expect(matchCommand('听课')?.id).toBe('thinker');
+    expect(matchCommand('思考')?.id).toBe('thinker');
+    expect(matchCommand('沉思')?.id).toBe('thinker');
   });
 });
 
