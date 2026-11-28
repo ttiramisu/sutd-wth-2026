@@ -40,6 +40,10 @@ describe('matchCommand — English', () => {
   it('matches simple commands', () => {
     expect(matchCommand('relax')?.id).toBe('relax');
     expect(matchCommand('hello there')?.id).toBe('greet');
+    expect(matchCommand('greet me')?.id).toBe('greet');
+    expect(matchCommand('greeting')?.id).toBe('greet');
+    expect(matchCommand('wave at me')?.id).toBe('greet');
+    expect(matchCommand('say hello')?.id).toBe('greet');
     expect(matchCommand('center yourself')?.id).toBe('neutral');
     expect(matchCommand('now think')?.id).toBe('thinker');
     expect(matchCommand('eureka!')?.id).toBe('eureka');

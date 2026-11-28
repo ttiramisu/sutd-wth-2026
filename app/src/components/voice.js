@@ -46,10 +46,11 @@ export const COMMANDS = [
     label: 'greet me',
     phrases: ['greet me', 'apa khabar', 'வணக்கம்'],
     patterns: [
-      /\bgreet\b/i,
+      /\bgreet(?:ing|s)?\b/i,
+      /\bsay hello\b/i,
       /\bhello\b/i,
       /\bhi\b/i,
-      /\bsay hi\b/i,
+      /\bwave\b/i,
       /你好|问好/,
       /\b(apa\s+khabar|salam|selamat)\b/i,
       /வணக்கம்|ஹலோ/,

@@ -100,17 +100,27 @@ export function useVoiceCommands({ lang = 'en-US', onCommand } = {}) {
     };
 
     rec.onend = () => {
-      // Chromium stops after a few seconds of silence; restart while
-      // the user wants the ears open.
-      if (enabledRef.current) {
+      // Chromium stops the recognizer after each utterance (or a few
+      // seconds of silence); restart it while the user wants the ears
+      // open. An immediate start() can throw InvalidStateError while
+      // the service is still winding down — and a failed start means
+      // no further onend events, so without retries the ears die
+      // silently while the status still says "listening".
+      if (!enabledRef.current) {
+        setStatus('idle');
+        return;
+      }
+      const tryRestart = (attempt) => {
+        if (!enabledRef.current) return;
         try {
           rec.start();
         } catch {
-          // start() raced a restart; the next onend retries
+          if (attempt < 12) {
+            setTimeout(() => tryRestart(attempt + 1), 400);
+          }
         }
-      } else {
-        setStatus('idle');
-      }
+      };
+      tryRestart(0);
     };
 
     recRef.current = rec;
