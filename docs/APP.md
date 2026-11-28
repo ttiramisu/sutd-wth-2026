@@ -91,14 +91,17 @@ on t ≥ routine.seconds:
 
 ### `voice.js` + `useVoiceCommands.js` — the dorsal stream
 
-The browser's Web Speech recognizer transcribes the mic continuously (Chrome/Edge — the same Chromium requirement as Web Serial). `matchCommand()` maps word-boundary patterns (English and 中文) to one of `COMMANDS`. The VoiceScreen turns a matched command into a performance, an expression, or a device reflex:
+The browser's Web Speech recognizer transcribes the mic continuously (Chrome/Edge — the same Chromium requirement as Web Serial). `matchCommand()` maps word-boundary patterns to one of `COMMANDS`. The vocabulary is **quadrilingual** — English, 中文, Bahasa Melayu, தமிழ் — because a Singapore-flavoured study of human intelligence should listen like one. The VoiceScreen turns a matched command into a performance, an expression, or a device reflex:
 
 ```
-"do some wushu"  →  performance 'taiji-quan'   (performances.js, 18 moves)
-"hello"          →  performance 'greeting'
-"thinker"        →  expression 'thinker'
-"relax"          →  serial.relax()  (the faint)
-"stop"           →  player.stop()
+"do some wushu"      →  performance 'taiji-quan'   (performances.js, 18 moves)
+"buat silat"         →  performance 'taiji-quan'   (same form, Bahasa Melayu)
+"வுஷு காட்டு"          →  performance 'taiji-quan'   (தமிழ்)
+"hello" / "apa khabar" / "வணக்கம்"  →  performance 'greeting'
+"thinker" / "berfikir" / "யோசி"     →  expression 'thinker'
+"eureka" / "terjumpa" / "கிடைத்து"  →  expression 'eureka'
+"relax" / "berehat" / "ஓய்வு"       →  serial.relax()  (the faint)
+"stop" / "berhenti" / "நிறுத்து"    →  player.stop()
 ```
 
 **Privacy note (displayed on the VoiceScreen):** Chromium's speech recognition is cloud-assisted — the transcript audio leaves the machine to Google's servers. Nothing else in the app does. The mic is only active while the VOICE screen is mounted and listening is on.

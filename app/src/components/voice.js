@@ -7,58 +7,115 @@
 // a performance, an expression, or a device reflex.
 //
 // Patterns are word-boundary regexes over the final transcript,
-// case-insensitive. English and 中文 both matched — the recognizer's
+// case-insensitive. The vocabulary is quadrilingual — English,
+// 中文, Bahasa Melayu, தமிழ் — because a Singapore-flavoured study
+// of human intelligence should listen like one. The recognizer's
 // language (settings.voiceLang) decides what usually arrives, but
-// the matcher never needs to know.
+// the matcher never needs to know: Latin-script patterns cover
+// English + Malay, script patterns cover 中文 and தமிழ்.
+
+export const VOICE_LANGUAGES = [
+  { code: 'en-US', label: 'English (US)' },
+  { code: 'en-GB', label: 'English (UK)' },
+  { code: 'zh-CN', label: '中文 (普通话)' },
+  { code: 'ms-MY', label: 'Bahasa Melayu' },
+  { code: 'ta-IN', label: 'தமிழ்' },
+];
 
 export const COMMANDS = [
   {
     id: 'taiji',
     label: 'do some wushu',
+    phrases: ['do some wushu', 'buat silat', 'வுஷு'],
     patterns: [
       /\bwushu\b/i,
       /\bwu\s?shu\b/i,
       /\bta[iy]\s?ji\b/i,
       /\bta[iy]\s?chi\b/i,
       /\bkung\s?fu\b/i,
+      /\bmartial\s+arts?\b/i,
       /武术|功夫|太极/,
+      /\bsilat\b/i,
+      /\bseni\s+(mempertahankan\s+diri|bela\s+diri)\b/i,
+      /வுஷு|குங்ஃபு|சிலம்பம்|தைச்சி/,
     ],
     action: { type: 'performance', id: 'taiji-quan' },
   },
   {
     id: 'greet',
     label: 'greet me',
-    patterns: [/\bgreet\b/i, /\bhello\b/i, /\bhi\b/i, /\bsay hi\b/i, /你好|问好/],
+    phrases: ['greet me', 'apa khabar', 'வணக்கம்'],
+    patterns: [
+      /\bgreet\b/i,
+      /\bhello\b/i,
+      /\bhi\b/i,
+      /\bsay hi\b/i,
+      /你好|问好/,
+      /\b(apa\s+khabar|salam|selamat)\b/i,
+      /வணக்கம்|ஹலோ/,
+    ],
     action: { type: 'performance', id: 'greeting' },
   },
   {
     id: 'thinker',
     label: 'think',
-    patterns: [/\bthink(er)?\b/i, /沉思/],
+    phrases: ['thinker', 'berfikir', 'யோசி'],
+    patterns: [/\bthink(er)?\b/i, /沉思|思考/, /fikir|pemikir/i, /நினை|யோசி|சிந்தி/],
     action: { type: 'expression', id: 'thinker' },
   },
   {
     id: 'eureka',
     label: 'eureka',
-    patterns: [/\beureka\b/i, /\binsight\b/i, /灵感|顿悟/],
+    phrases: ['eureka', 'terjumpa', 'கிடைத்து'],
+    patterns: [
+      /\beureka\b/i,
+      /\binsight\b/i,
+      /灵感|顿悟/,
+      /\b(terjumpa|inspirasi|idea\s+baru)\b/i,
+      /கிடைத்த|ஐடியா/,
+    ],
     action: { type: 'expression', id: 'eureka' },
   },
   {
     id: 'relax',
     label: 'relax',
-    patterns: [/\brelax\b/i, /\bfaint\b/i, /\bsleep\b/i, /\bfall asleep\b/i, /放松/],
+    phrases: ['relax', 'berehat', 'ஓய்வு'],
+    patterns: [
+      /\brelax\b/i,
+      /\bfaint\b/i,
+      /\bsleep\b/i,
+      /\bcalm\s+down\b/i,
+      /放松|休息/,
+      /\b(relaks|berehat|tidur|santai)\b/i,
+      /ஓய்வு|தூங்கு|நிதான/,
+    ],
     action: { type: 'relax' },
   },
   {
     id: 'neutral',
     label: 'center',
-    patterns: [/\b(center|centre|neutral|reset|home)\b/i, /归位|回中/],
+    phrases: ['center', 'sedia', 'ரெடி'],
+    patterns: [
+      /\b(center|centre|neutral|reset|home|ready)\b/i,
+      /归位|回中|准备/,
+      /\b(sedia|kembali|pulang)\b/i,
+      /ரெடி|நேரா/,
+    ],
     action: { type: 'neutral' },
   },
   {
     id: 'stop',
     label: 'stop',
-    patterns: [/\bstop\b/i, /\bhalt\b/i, /\bfreeze\b/i, /\benough\b/i, /停/],
+    phrases: ['stop', 'berhenti', 'நிறுத்து'],
+    patterns: [
+      /\bstop\b/i,
+      /\bhalt\b/i,
+      /\bfreeze\b/i,
+      /\benough\b/i,
+      /停/,
+      /\b(berhenti|henti|jangan|cukup)\b/i,
+      /நிறுத்து|நில்லு|போதும்/,
+    ],
     action: { type: 'stop' },
   },
 ];

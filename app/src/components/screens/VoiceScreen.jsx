@@ -14,7 +14,7 @@ import { useVoiceCommands } from '../hooks/useVoiceCommands.js';
 import { usePerformancePlayer } from '../hooks/usePerformancePlayer.js';
 import { useSettings } from '../settings.js';
 import { synth } from '../synth.js';
-import { COMMANDS } from '../voice.js';
+import { COMMANDS, VOICE_LANGUAGES } from '../voice.js';
 import {
   PERFORMANCES,
   getPerformance,
@@ -159,11 +159,11 @@ export default function VoiceScreen({ onExit }) {
                   onChange={(e) => update({ voiceLang: e.target.value })}
                   title="Recognition language"
                 >
-                  <option value="en-US">en-US</option>
-                  <option value="en-GB">en-GB</option>
-                  <option value="zh-CN">zh-CN</option>
-                  <option value="ms-MY">ms-MY</option>
-                  <option value="ta-IN">ta-IN</option>
+                  {VOICE_LANGUAGES.map((lang) => (
+                    <option key={lang.code} value={lang.code}>
+                      {lang.label}
+                    </option>
+                  ))}
                 </select>
               </div>
               {voice.status === 'error' && (
@@ -261,7 +261,9 @@ export default function VoiceScreen({ onExit }) {
           <h3>say one of these</h3>
           {COMMANDS.map((command) => (
             <div className="command-card" key={command.id}>
-              <span className="command-phrase">{command.label}</span>
+              <span className="command-phrase">
+                {command.phrases.join(' · ')}
+              </span>
               <span className="command-desc">
                 {command.action.type === 'performance'
                   ? `runs ${command.action.id}`
