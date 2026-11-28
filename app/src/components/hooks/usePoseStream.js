@@ -10,11 +10,7 @@
 // main bundle boots fast; wasm + model load once per session.
 
 import { useCallback, useMemo, useRef, useState } from 'react';
-import {
-  namedPointsFromLandmarks,
-  anglesFromPoints,
-  mirrorPoints,
-} from '../rig.js';
+import { namedPointsFromLandmarks, anglesFromPoints } from '../rig.js';
 
 const WASM_PATH = `${import.meta.env.BASE_URL}vendor/mediapipe/wasm`;
 const MODEL_PATH = `${import.meta.env.BASE_URL}models/pose_landmarker_lite.task`;
@@ -30,7 +26,6 @@ export function usePoseStream() {
   const runningRef = useRef(false);
   const lastVideoTimeRef = useRef(-1);
   const onFrameRef = useRef(null);
-  const mirroredRef = useRef(true);
   const detectionErrorRef = useRef(false);
 
   const stop = useCallback(() => {
@@ -49,14 +44,21 @@ export function usePoseStream() {
   }, []);
 
   // video: a <video> element owned by the calling screen.
-  // opts: { onFrame({ points, angles }), mirrored: bool }
+  // opts: { onFrame({ points, angles }) }
+  //
+  // Points are reported in RAW MediaPipe coordinates. Both the video
+  // element and the skeleton canvas are CSS-flipped together by the
+  // caller (WebcamFeed's `mirrored` class), so a raw-points skeleton
+  // always lands on top of the displayed body. Software-mirroring the
+  // points here would double-flip the trace and put it on the wrong
+  // arm. Interior angles are reflection-invariant, so nothing else
+  // depends on the distinction.
   const start = useCallback(
-    async (video, { onFrame, mirrored = true } = {}) => {
+    async (video, { onFrame } = {}) => {
       if (runningRef.current) return;
       try {
         runningRef.current = true;
         onFrameRef.current = onFrame ?? null;
-        mirroredRef.current = mirrored;
         lastVideoTimeRef.current = -1;
         setStatus('loading');
         setError(null);
@@ -107,10 +109,7 @@ export function usePoseStream() {
                   performance.now(),
                 );
                 const landmarks = result?.landmarks?.[0] ?? null;
-                let points = namedPointsFromLandmarks(landmarks);
-                if (points && mirroredRef.current) {
-                  points = mirrorPoints(points);
-                }
+                const points = namedPointsFromLandmarks(landmarks);
                 const angles = anglesFromPoints(points);
                 if (onFrameRef.current) {
                   onFrameRef.current({ points, angles });
@@ -148,15 +147,11 @@ export function usePoseStream() {
     [stop],
   );
 
-  const setMirrored = useCallback((mirrored) => {
-    mirroredRef.current = mirrored;
-  }, []);
-
   // Stable identity unless status/error actually change — a new object
   // every render would re-trigger any effect keyed on `pose` and, in the
   // camera screens, call stop() right after start().
   return useMemo(
-    () => ({ status, error, start, stop, setMirrored }),
-    [status, error, start, stop, setMirrored],
+    () => ({ status, error, start, stop }),
+    [status, error, start, stop],
   );
 }

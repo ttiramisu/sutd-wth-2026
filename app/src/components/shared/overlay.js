@@ -16,7 +16,7 @@ export function drawSkeleton(
     width,
     height,
     color = '#35d0c2',
-    lineWidth = 3,
+    lineWidth = 4,
     dim = false,
   } = {},
 ) {

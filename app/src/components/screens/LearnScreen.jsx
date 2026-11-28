@@ -82,12 +82,9 @@ export default function LearnScreen({ onExit }) {
 
   const startCamera = useCallback(() => {
     if (videoRef.current) {
-      pose.start(videoRef.current, {
-        onFrame,
-        mirrored: settings.mirroredCam,
-      });
+      pose.start(videoRef.current, { onFrame });
     }
-  }, [onFrame, pose, settings.mirroredCam]);
+  }, [onFrame, pose]);
 
   // Stop the camera when leaving the screen. Depend on the stable
   // `stop` callback — depending on `pose` would stop the camera on

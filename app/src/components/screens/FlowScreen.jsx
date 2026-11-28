@@ -75,9 +75,9 @@ export default function FlowScreen({ routine, onExit, onDone }) {
 
   const startCamera = useCallback(() => {
     if (videoRef.current) {
-      pose.start(videoRef.current, { onFrame, mirrored: settings.mirroredCam });
+      pose.start(videoRef.current, { onFrame });
     }
-  }, [onFrame, pose, settings.mirroredCam]);
+  }, [onFrame, pose]);
 
   const finalizeWindow = useCallback((idx) => {
     if (idx < 0 || idx >= routine.timeline.length) return;

@@ -76,12 +76,9 @@ export default function MirrorScreen({ onExit }) {
 
   const startCamera = useCallback(() => {
     if (videoRef.current) {
-      pose.start(videoRef.current, {
-        onFrame,
-        mirrored: settings.mirroredCam,
-      });
+      pose.start(videoRef.current, { onFrame });
     }
-  }, [onFrame, pose, settings.mirroredCam]);
+  }, [onFrame, pose]);
 
   // Vision -> display -> serial pipeline.
   const serialSendRef = useRef(null);
