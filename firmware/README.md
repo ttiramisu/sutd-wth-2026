@@ -82,6 +82,29 @@ Syntax-checks every `src/*.cpp` with
 against the mock Arduino/PCA9685 headers; exits nonzero on *any* error **or
 warning**.  The mocks are for syntax checking only — they contain no logic.
 
+## Upload troubleshooting
+
+**"could not open port /dev/cu.DY38: No such file or directory"** — the
+port doesn't exist; PlatformIO's auto-detect latched onto a *Bluetooth*
+device (earbuds…), meaning no real USB serial port was present.
+
+1. Plug the board with a USB **data** cable (charge-only cables are the
+   #1 cause).
+2. Find the real port: `ls /dev/cu.* | grep -viE 'bluetooth|buds|debug'`
+   — expect `/dev/cu.usbserial-*` (CP2102), `/dev/cu.wchusbserial*`
+   (CH340), or `/dev/cu.usbmodem*`.
+3. Upload with it explicitly:
+
+   ```sh
+   pio run -t upload --upload-port /dev/cu.usbserial-XXXX
+   ```
+
+Still stuck? No new port when plugging in → driver (check the square IC
+near the USB port: CP2102 needs the Silicon Labs VCP driver, CH340 the
+WCH driver). `Connecting...` dots fail → hold **BOOT** while it connects.
+"Resource busy" → close whatever else holds the port (web app, Serial
+Monitor, another terminal).
+
 ## Hardware gotchas (read before wiring)
 
 - **Servo power is not ESP32 power.**  Six 9 g servos can peak well over
