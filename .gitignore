@@ -19,3 +19,6 @@ firmware/*.bin
 # Env
 .env
 .env.*
+
+# E2E harness (Playwright + downloaded browsers, ~600MB) — dev-only
+.e2e/
