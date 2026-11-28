@@ -8,9 +8,9 @@ The project is built around one question from cognitive science: **what is the s
 
 ```
   ┌────────────────┐   webcam    ┌──────────────────┐   Web Serial   ┌───────────────┐
-  │      YOU       │──────────► │    BROWSER APP    │──────────────► │   ESP32-S3    │
-  │  (the teacher) │  MediaPipe  │  mirror · learn · │   115200 8N1   │   (brainstem) │
-  └────────────────┘  pose model │  flow · studio    │                └───────┬───────┘
+  │      YOU       │──────────►  │    BROWSER APP   │──────────────► │   ESP32-S3    │
+  │  (the teacher) │  MediaPipe  │  mirror · learn ·│   115200 8N1   │   (brainstem) │
+  └────────────────┘  pose model │  flow · studio   │                └───────┬───────┘
                                  └──────────────────┘                        │ I²C @ 400 kHz
                                                                              ┌───────▼───────┐
                                                                              │   PCA9685     │
