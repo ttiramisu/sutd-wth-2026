@@ -20,5 +20,11 @@ firmware/*.bin
 .env
 .env.*
 
+# Arduino CLI toolchain + build dirs (dev-only, ~2GB)
+.arduino-cli/
+.arduino-cli.yaml
+.arduino15/
+.arduino-build/
+
 # E2E harness (Playwright + downloaded browsers, ~600MB) — dev-only
 .e2e/

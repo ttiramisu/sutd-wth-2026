@@ -63,7 +63,14 @@ homunculus/
 
 ## Quickstart
 
-### 1. Firmware (VS Code + PlatformIO)
+### 1. Firmware — ARDUINO IDE or VS CODE (PLATFORMIO)
+
+Arduino IDE ([`firmware-arduino/`](firmware-arduino)): open the sketch
+[`firmware-arduino/homunculus`](firmware-arduino/homunculus), set **Tools →
+Board → ESP32S3 Dev Module** and **Tools → USB CDC On Boot → Enabled**, install
+the *Adafruit PWM Servo Driver Library* from the Library Manager, then Upload.
+
+VS Code + PlatformIO ([`firmware/`](firmware)):
 
 ```bash
 cd firmware
@@ -73,7 +80,12 @@ python3 -m venv .venv && .venv/bin/pip install platformio   # or install the VS 
 .venv/bin/pio device monitor                                # see the boot line
 ```
 
-Every pin lives in [`firmware/include/config.h`](firmware/include/config.h): I²C SDA/SCL, PCA9685 address and PWM frequency, LED and button pins, per-joint channel/invert/limits, smoothing constants. Change, rebuild, done.
+Both build the same brainstem — [`firmware/`](firmware) is canonical,
+[`firmware-arduino/`](firmware-arduino) mirrors it sketch-for-sketch.
+
+Every pin lives in `config.h` (I²C SDA/SCL, PCA9685 address and PWM frequency,
+LED and button pins, per-joint channel/invert/limits, smoothing constants).
+Change, rebuild, done.
 
 Expected boot line (115200 baud):
 

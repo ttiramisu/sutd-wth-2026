@@ -1,5 +1,9 @@
 # Homunculus — firmware (ESP32-S3 “brainstem”)
 
+PlatformIO build. For the Arduino IDE version of this same firmware, see
+[`../firmware-arduino`](../firmware-arduino) — it mirrors this folder
+sketch-for-sketch. This tree is canonical; change it here first.
+
 Firmware half of the Homunculus project ([project docs](../docs/)) — a study
 of human intelligence expressed as a 6-servo marionette.  Nervous-system map
 kept in code comments throughout:
