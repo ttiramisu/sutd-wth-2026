@@ -39,12 +39,12 @@ All pins are configurable in firmware: [`firmware/include/config.h`](../firmware
 
 | Firmware joint id | Joint name | PCA9685 channel | Wire color code (suggestion) |
 |---|---|---|---|
-| 0 | `leftShoulder` | **CH0** | orange |
-| 1 | `rightShoulder` | **CH1** | yellow |
-| 2 | `leftElbow` | **CH2** | green |
-| 3 | `rightElbow` | **CH3** | blue |
-| 4 | `leftHip` | **CH4** | violet |
-| 5 | `rightHip` | **CH5** | grey |
+| 0 | `leftShoulder` | **CH2** | orange |
+| 1 | `rightShoulder` | **CH3** | yellow |
+| 2 | `leftElbow` | **CH6** | green |
+| 3 | `rightElbow` | **CH7** | blue |
+| 4 | `leftHip` | **CH1** | violet |
+| 5 | `rightHip` | **CH0** | grey |
 
 Channels 6–15 are free; the protocol's `S`/`T` commands currently address 0–5 only. Extending to more joints means editing `JOINT_COUNT` and the `JOINTS[]` table in config.h.
 

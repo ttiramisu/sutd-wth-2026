@@ -83,12 +83,13 @@ struct JointSpec {
 };
 
 static constexpr JointSpec JOINTS[JOINT_COUNT] = {
-    {"leftShoulder", 0, false, ANGLE_MIN, ANGLE_MAX},
-    {"rightShoulder", 1, true, ANGLE_MIN, ANGLE_MAX},
-    {"leftElbow", 2, false, ANGLE_MIN, ANGLE_MAX},
-    {"rightElbow", 3, true, ANGLE_MIN, ANGLE_MAX},
-    {"leftHip", 4, false, ANGLE_MIN, ANGLE_MAX},
-    {"rightHip", 5, true, ANGLE_MIN, ANGLE_MAX},
+    // name          pcaChannel (board wiring, 2026-11-28)
+    {"leftShoulder", 2, false, ANGLE_MIN, ANGLE_MAX},   // ch2
+    {"rightShoulder", 3, true, ANGLE_MIN, ANGLE_MAX},   // ch3
+    {"leftElbow", 6, false, ANGLE_MIN, ANGLE_MAX},      // ch6
+    {"rightElbow", 7, true, ANGLE_MIN, ANGLE_MAX},      // ch7
+    {"leftHip", 1, false, ANGLE_MIN, ANGLE_MAX},        // ch1
+    {"rightHip", 0, true, ANGLE_MIN, ANGLE_MAX},        // ch0
 };
 
 #endif  // HOMUNCULUS_CONFIG_H
