@@ -306,7 +306,10 @@ export default function FlowScreen({ routine, onExit, onDone }) {
     routine.timeline.find((w) => w.t > hud.t) ?? null;
 
   return (
-    <main className="screen">
+    <main className="screen" style={{ minHeight: '100vh', padding: '10px', background: '#0a0e17' }}>
+      <div style={{ color: '#00ff88', fontSize: '14px', padding: '8px 0', fontFamily: 'monospace' }}>
+        [DEBUG] FlowScreen rendering · phase={phase} · routine={routine?.title ?? 'null'} · camera={pose.status}
+      </div>
       <TopBar title={`FLOW · ${routine.title}`} tagline={routine.subtitle} onBack={onExit}>
         <span className="pill">
           {routine.bpm} bpm · {routine.difficulty}
