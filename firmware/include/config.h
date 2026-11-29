@@ -29,8 +29,8 @@
 // ---- I²C / PCA9685 "spinal cord" ----------------------------------------------
 // ESP32-S3 GPIO8/GPIO9 are safe general-purpose pins, clear of the strapping
 // pins (0, 3, 45, 46) — do not casually move I²C onto one of those.
-#define I2C_SDA_PIN   8
-#define I2C_SCL_PIN   9
+#define I2C_SDA_PIN   21   // GPIO21 — standard I2C SDA on ESP32 (safe on all modules)
+#define I2C_SCL_PIN   22   // GPIO22 — standard I2C SCL on ESP32 (safe on all modules)
 #define I2C_CLOCK_HZ  400000    // fast mode; drop to 100000 on long wires
 #define PCA9685_ADDR  0x40      // A0..A5 jumpers open; 0x41..0x7F selectable
 #define PWM_FREQ_HZ   50        // standard analog-servo frame rate

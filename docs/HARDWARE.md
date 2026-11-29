@@ -21,19 +21,23 @@
 
 ## 2. The wiring map
 
-All pins are configurable in firmware: [`firmware/include/config.h`](../firmware/include/config.h). This is the default map.
+All pins are configurable in firmware: [`firmware/include/config.h`](../firmware/include/config.h) (v1) or [`firmware/homunculus_v2/homunculus_v2.ino`](../firmware/homunculus_v2/homunculus_v2.ino) (v2). This is the current map.
 
 ### 2.1 ESP32 ↔ PCA9685 (the I²C "cord")
 
 | ESP32 pin | Connects to | Function | Why this pin |
 |---|---|---|---|
-| **GPIO8** | PCA9685 **SDA** | I²C data | Plain general-purpose pin, safe on both the WROOM-32 and the S3 |
-| **GPIO9** | PCA9685 **SCL** | I²C clock | Same reasoning |
+| **GPIO21** | PCA9685 **SDA** | I²C data | **Standard I²C SDA** on ESP32 — safe on all variants |
+| **GPIO22** | PCA9685 **SCL** | I²C clock | **Standard I²C SCL** on ESP32 — safe on all variants |
 | **3V3** | PCA9685 **VCC** | Logic power | 3.3 V logic even on 5 V-tolerant boards; keeps thresholds matched |
 | **GND** | PCA9685 **GND** | Common ground | µC ground, not the servo supply ground alone — see §4.2 |
 | *(none)* | PCA9685 **V+** | Servo power | Goes to the **external 5 V supply**, not the ESP32 |
 
-> **Strapping pin warning.** WROOM-32: GPIO0 (BOOT), 2, 5, 12 and 15 are sampled at reset — strapping them wrong can prevent boot. ESP32-S3: GPIO0, 3, 45, 46; and GPIO19/20 are USB D−/D+ on single-port S3 boards. The default map (8/9) is deliberately clear of all of these on both boards. If you re-map I²C, re-check this table first.
+> **⚠️ CRITICAL: DO NOT use GPIO8 or GPIO9 for I²C on ESP32-WROOM-32!**
+> Those pins are internally connected to the SPI flash chip inside the
+> WROOM-32 module. Using them for I²C shorts the flash data lines and
+> causes an unrecoverable TG1WDT watchdog bootloop. Only GPIO21/22
+> (or any other non-flash GPIO) should be used for I²C.
 
 ### 2.2 Servo ↔ PCA9685 channels (the joints, in protocol order)
 
@@ -70,8 +74,8 @@ Both default to the ESP32 dev board's onboard parts, so nothing extra to wire. S
 ```
                                    USB (Web Serial)  ┌─────────────┐
                                                      │   ESP32-S3  │
-        GND ────────────────┐                        │  GPIO8 SDA ├───────────────┐
-        (all grounds        │                        │  GPIO9 SCL ├────────────┐  │
+        GND ────────────────┐                        │ GPIO21 SDA ├───────────────┐
+        (all grounds        │                        │ GPIO22 SCL ├────────────┐  │
          common!)           │                        │            │            │  │
                              │                        │  GPIO2 LED │            │  │
 ┌──────────┐  V+ (5 V ≥3 A) │                        │  GPIO0 BTN │            │  │

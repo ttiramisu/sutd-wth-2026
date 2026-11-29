@@ -30,30 +30,30 @@
 // CONFIGURATION
 // ================================================================
 
-#define FW_VERSION       "2.0.0"
-#define SERIAL_BAUD      115200
+#define FW_VERSION "2.0.0"
+#define SERIAL_BAUD 115200
 
 // I2C pins — SAFE on ESP32-WROOM-32 (GPIO21/22 are the standard I2C pins)
-#define I2C_SDA_PIN      21
-#define I2C_SCL_PIN      22
-#define I2C_CLOCK_HZ     400000
+#define I2C_SDA_PIN 21
+#define I2C_SCL_PIN 22
+#define I2C_CLOCK_HZ 400000
 
 // PCA9685
-#define PCA9685_ADDR     0x40
-#define PCA9685_OSC_HZ   27000000
-#define PWM_FREQ_HZ      50
+#define PCA9685_ADDR 0x40
+#define PCA9685_OSC_HZ 27000000
+#define PWM_FREQ_HZ 50
 
 // Servo pulse range (microseconds)
-#define PULSE_MIN_US     500
-#define PULSE_MAX_US     2500
+#define PULSE_MIN_US 500
+#define PULSE_MAX_US 2500
 
 // Motion easing
-#define TICK_MS          20
-#define SMOOTH_TAU_MS    180.0
+#define TICK_MS 20
+#define SMOOTH_TAU_MS 180.0
 
 // LED and BOOT button
-#define LED_PIN          2
-#define BUTTON_PIN       0
+#define LED_PIN 2
+#define BUTTON_PIN 0
 
 // Joint table — order is FIXED (protocol): L Shoulder, R Shoulder,
 // L Elbow, R Elbow, L Hip, R Hip
@@ -61,26 +61,26 @@
 
 typedef struct {
   const char *name;
-  uint8_t     channel;  // PCA9685 output channel
-  bool        invert;
-  int16_t     minDeg;
-  int16_t     maxDeg;
+  uint8_t channel;  // PCA9685 output channel
+  bool invert;
+  int16_t minDeg;
+  int16_t maxDeg;
 } JointSpec;
 
 static const JointSpec JOINTS[JOINT_COUNT] = {
-  {"leftShoulder",   2, false,   0, 180},
-  {"rightShoulder",  3, true,    0, 180},
-  {"leftElbow",      6, false,   0, 180},
-  {"rightElbow",     7, true,    0, 180},
-  {"leftHip",        1, false,   0, 180},
-  {"rightHip",       0, true,    0, 180},
+  { "leftShoulder", 2, false, 0, 180 },
+  { "rightShoulder", 3, true, 0, 180 },
+  { "leftElbow", 6, false, 0, 180 },
+  { "rightElbow", 7, true, 0, 180 },
+  { "leftHip", 1, false, 0, 180 },
+  { "rightHip", 0, true, 0, 180 },
 };
 
-#define TRIM_MIN  (-45)
-#define TRIM_MAX   45
-#define ANGLE_MIN   0
+#define TRIM_MIN (-45)
+#define TRIM_MAX 45
+#define ANGLE_MIN 0
 #define ANGLE_MAX 180
-#define MAX_LINE   64
+#define MAX_LINE 64
 
 // ================================================================
 // GLOBALS
@@ -92,12 +92,12 @@ static bool pca_ok = false;
 static Preferences prefs;
 
 static int8_t trims[JOINT_COUNT];
-static bool   mirror = false;
+static bool mirror = false;
 
 typedef struct {
   float current;
   float target;
-  int   lastPulse;
+  int lastPulse;
 } JointState;
 
 static JointState joints[JOINT_COUNT];
@@ -146,8 +146,10 @@ static int mirrorIdx(int i) {
   return mirror ? (i ^ 1) : i;
 }
 
-// Convert a joint angle (degrees) to a PWM pulse (microseconds)
-static int angleToPulse(int j, float deg) {
+// Convert a joint angle (degrees) to a PCA9685 12-bit counter value (0–4095).
+// At 50Hz, one full cycle is 20ms = 4096 steps, so each step is 4.88µs.
+// A standard servo pulse of 1000–2000µs maps to counter ~205–410.
+static int angleToCount(int j, float deg) {
   deg += trims[j];
 
   const JointSpec &spec = JOINTS[j];
@@ -155,7 +157,9 @@ static int angleToPulse(int j, float deg) {
 
   deg = constrain(deg, 0.0, 180.0);
   float frac = deg / 180.0;
-  return (int)(PULSE_MIN_US + frac * (PULSE_MAX_US - PULSE_MIN_US));
+  int pulse_us = (int)(PULSE_MIN_US + frac * (PULSE_MAX_US - PULSE_MIN_US));
+  // Convert microseconds to 12-bit PCA9685 count
+  return (int)((float)pulse_us * 4096.0 * PWM_FREQ_HZ / 1000000.0);
 }
 
 // Set a joint target (protocol index, not mirror-mapped)
@@ -173,10 +177,10 @@ static void jointsTick() {
   if (allRelaxed || !pca_ok) return;
   for (int i = 0; i < JOINT_COUNT; i++) {
     joints[i].current += EASE_ALPHA * (joints[i].target - joints[i].current);
-    int pulse = angleToPulse(i, joints[i].current);
-    if (pulse != joints[i].lastPulse) {
-      pwm.setPWM(JOINTS[i].channel, 0, (uint16_t)pulse);
-      joints[i].lastPulse = pulse;
+    int count = angleToCount(i, joints[i].current);
+    if (count != joints[i].lastPulse) {
+      pwm.setPWM(JOINTS[i].channel, 0, (uint16_t)count);
+      joints[i].lastPulse = count;
     }
   }
 }
@@ -212,11 +216,7 @@ static void emitStatus() {
     if (i > 0) trimsStr += ",";
     trimsStr += String(trims[i]);
   }
-  emit("# HOMUNCULUS fw=" + String(FW_VERSION) +
-       " joints=" + String(JOINT_COUNT) +
-       " mirror=" + String(mirror ? 1 : 0) +
-       " trims=" + trimsStr +
-       " pca9685=" + String(pca_ok ? "ok" : "missing"));
+  emit("# HOMUNCULUS fw=" + String(FW_VERSION) + " joints=" + String(JOINT_COUNT) + " mirror=" + String(mirror ? 1 : 0) + " trims=" + trimsStr + " pca9685=" + String(pca_ok ? "ok" : "missing"));
 }
 
 static void handleLine(char *line) {
@@ -224,7 +224,7 @@ static void handleLine(char *line) {
   char *s = line;
   while (*s == ' ' || *s == '\t') s++;
   int len = strlen(s);
-  while (len > 0 && (s[len-1] == ' ' || s[len-1] == '\t')) s[--len] = '\0';
+  while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t')) s[--len] = '\0';
 
   if (len == 0 || s[0] == '#') return;
 
@@ -237,7 +237,7 @@ static void handleLine(char *line) {
     while (p && count < JOINT_COUNT) {
       vals[count++] = atoi(p);
       p = strchr(p, ',');
-      if (p) p++; // skip the comma
+      if (p) p++;  // skip the comma
     }
 
     if (count == JOINT_COUNT && !p) {
@@ -248,7 +248,7 @@ static void handleLine(char *line) {
       }
       if (valid) {
         for (int i = 0; i < JOINT_COUNT; i++) setTarget(i, vals[i]);
-        return; // no ack for streamed poses
+        return;  // no ack for streamed poses
       }
       emit("# ERR angle out of range");
       return;
@@ -260,51 +260,54 @@ static void handleLine(char *line) {
   char verb = toupper(s[0]);
 
   switch (verb) {
-    case 'S': {
-      int j = atoi(s + 1);
-      char *sp = strchr(s + 1, ' ');
-      if (sp) {
-        int d = atoi(sp + 1);
-        if (j >= 0 && j < JOINT_COUNT && d >= ANGLE_MIN && d <= ANGLE_MAX) {
-          setTarget(j, d);
-          emit("# OK S" + String(j) + " " + String(d));
+    case 'S':
+      {
+        int j = atoi(s + 1);
+        char *sp = strchr(s + 1, ' ');
+        if (sp) {
+          int d = atoi(sp + 1);
+          if (j >= 0 && j < JOINT_COUNT && d >= ANGLE_MIN && d <= ANGLE_MAX) {
+            setTarget(j, d);
+            emit("# OK S" + String(j) + " " + String(d));
+          } else {
+            emit("# ERR out of range");
+          }
         } else {
-          emit("# ERR out of range");
+          emit("# ERR parse error");
         }
-      } else {
-        emit("# ERR parse error");
+        break;
       }
-      break;
-    }
 
-    case 'T': {
-      int j = atoi(s + 1);
-      char *sp = strchr(s + 1, ' ');
-      if (sp) {
-        int v = atoi(sp + 1);
-        if (j >= 0 && j < JOINT_COUNT && v >= TRIM_MIN && v <= TRIM_MAX) {
-          trims[j] = (int8_t)v;
-          nvsSaveTrims();
-          emit("# OK T" + String(j) + " " + String(v));
+    case 'T':
+      {
+        int j = atoi(s + 1);
+        char *sp = strchr(s + 1, ' ');
+        if (sp) {
+          int v = atoi(sp + 1);
+          if (j >= 0 && j < JOINT_COUNT && v >= TRIM_MIN && v <= TRIM_MAX) {
+            trims[j] = (int8_t)v;
+            nvsSaveTrims();
+            emit("# OK T" + String(j) + " " + String(v));
+          } else {
+            emit("# ERR trim out of range");
+          }
         } else {
-          emit("# ERR trim out of range");
+          emit("# ERR parse error");
         }
-      } else {
-        emit("# ERR parse error");
+        break;
       }
-      break;
-    }
 
-    case 'M': {
-      if (len >= 2 && (s[1] == '0' || s[1] == '1')) {
-        mirror = (s[1] == '1');
-        nvsSaveMirror();
-        emit("# OK M" + String(s[1]));
-      } else {
-        emit("# ERR parse error");
+    case 'M':
+      {
+        if (len >= 2 && (s[1] == '0' || s[1] == '1')) {
+          mirror = (s[1] == '1');
+          nvsSaveMirror();
+          emit("# OK M" + String(s[1]));
+        } else {
+          emit("# ERR parse error");
+        }
+        break;
       }
-      break;
-    }
 
     case 'R':
       jointsRelax();
@@ -385,7 +388,7 @@ void setup() {
 
 void loop() {
   static char lineBuf[MAX_LINE + 1];
-  static int  lineLen = 0;
+  static int lineLen = 0;
   static unsigned long lastTick = 0;
   static unsigned long lastPcaRetry = 0;
   static bool ledState = false;

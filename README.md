@@ -49,8 +49,10 @@ homunculus/
 │       ├── scoring.js             tolerance-band scoring shared by learn + flow
 │       └── screens/               main, mirror, learn, select, flow, studio, …
 ├── firmware/       PlatformIO (Arduino) project for the ESP32-WROOM-32 (+ S3 env)
-│   ├── include/config.h           ALL user-configurable pins & constants
-│   └── src/                       brainstem, protocol, joints, servo driver, calib
+│   ├── homunculus_v2/            single-file firmware (Arduino IDE)
+│   │   └── homunculus_v2.ino     v2 — use this (fixes I²C pin bug)
+│   ├── include/config.h          ALL user-configurable pins & constants (v1)
+│   └── src/                      brainstem, protocol, joints, servo driver, calib (v1)
 ├── docs/
 │   ├── HUMAN_INTELLIGENCE.md      the theme essay (start here)
 │   ├── HARDWARE.md                BOM, wiring tables, power safety, assembly
@@ -63,35 +65,30 @@ homunculus/
 
 ## Quickstart
 
-### 1. Firmware — ARDUINO IDE or VS CODE (PLATFORMIO)
+### 1. Firmware — SINGLE FILE (Arduino IDE)
 
-Arduino IDE ([`firmware-arduino/`](firmware-arduino)): open the sketch
-[`firmware-arduino/homunculus`](firmware-arduino/homunculus), set **Tools →
-Board → ESP32 Dev Module** (the WROOM-32), install the *Adafruit PWM Servo
-Driver Library* from the Library Manager, then Upload. On an ESP32-S3 use
-*ESP32S3 Dev Module* + **USB CDC On Boot → Enabled** instead.
+Open [`firmware/homunculus_v2/homunculus_v2.ino`](firmware/homunculus_v2/homunculus_v2.ino)
+in Arduino IDE. Set **Tools → Board → ESP32 Dev Module**. Install the
+*Adafruit PWM Servo Driver Library* from Library Manager. Upload.
 
-VS Code + PlatformIO ([`firmware/`](firmware)):
+**I²C wiring:** SDA → **GPIO21**, SCL → **GPIO22**, VCC → 3.3V, GND → common ground,
+V+ → external 5V for servos.
+
+> ⚠️ **DO NOT use GPIO8/9 for I²C** — those pins are connected to the internal
+> flash chip on ESP32-WROOM-32 modules and will cause a bootloop.
+
+PlatformIO build also available ([`firmware/`](firmware)):
 
 ```bash
 cd firmware
-python3 -m venv .venv && .venv/bin/pip install platformio   # or install the VS Code extension
-.venv/bin/pio run                                           # compiles for esp32dev (WROOM-32)
-.venv/bin/pio run --target upload                           # flash over USB
-.venv/bin/pio device monitor                                # see the boot line
+python3 -m venv .venv && .venv/bin/pip install platformio
+.venv/bin/pio run --target upload
 ```
-
-Both build the same brainstem — [`firmware/`](firmware) is canonical,
-[`firmware-arduino/`](firmware-arduino) mirrors it sketch-for-sketch.
-
-Every pin lives in `config.h` (I²C SDA/SCL, PCA9685 address and PWM frequency,
-LED and button pins, per-joint channel/invert/limits, smoothing constants).
-Change, rebuild, done.
 
 Expected boot line (115200 baud):
 
 ```
-# HOMUNCULUS fw=1.0.0 joints=6 mirror=0 trims=0,0,0,0,0,0 pca9685=ok
+# HOMUNCULUS fw=2.0.0 joints=6 mirror=0 trims=0,0,0,0,0,0 pca9685=ok
 ```
 
 ### 2. App (Chrome or Edge — Web Serial and the camera both need a Chromium browser)

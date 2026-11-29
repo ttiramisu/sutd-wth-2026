@@ -1,8 +1,12 @@
 # Homunculus — firmware (ESP32 “brainstem”)
 
-PlatformIO build. For the Arduino IDE version of this same firmware, see
-[`../firmware-arduino`](../firmware-arduino) — it mirrors this folder
-sketch-for-sketch. This tree is canonical; change it here first.
+**For the simplest experience, use the single-file firmware:**
+[`homunculus_v2/homunculus_v2.ino`](homunculus_v2/homunculus_v2.ino) —
+one file, open in Arduino IDE, upload. Fixes the I²C pin bug (GPIO8/9 → GPIO21/22).
+
+PlatformIO build (v1, multi-file): for the Arduino IDE mirror see
+[`../firmware-arduino`](../firmware-arduino). These are the older
+multi-file versions kept for reference; v2 is recommended.
 
 Firmware half of the Homunculus project ([project docs](../docs/)) — a study
 of human intelligence expressed as a 6-servo marionette.  Nervous-system map
