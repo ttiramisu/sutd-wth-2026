@@ -341,14 +341,12 @@ export default function FlowScreen({ routine, onExit, onDone }) {
               </div>
             )}
             {phase === 'ready' && (
-              <div className="cam-overlay-msg">
+              <div className="cam-overlay-msg" style={{ pointerEvents: 'auto', zIndex: 10 }}>
+                <p>ready to flow · {routine.title}</p>
                 {pose.status === 'running' ? (
                   <>
-                    <p>
-                      hold each posture while its window is lit — the puppet
-                      leads, you follow
-                    </p>
-                    <button type="button" className="primary-btn" onClick={beginCountdown}>
+                    <p>hold each posture while its window is lit</p>
+                    <button type="button" className="primary-btn" onClick={beginCountdown} style={{ pointerEvents: 'auto' }}>
                       begin routine
                     </button>
                   </>
@@ -360,9 +358,11 @@ export default function FlowScreen({ routine, onExit, onDone }) {
                       className="primary-btn"
                       onClick={startCamera}
                       disabled={pose.status === 'loading'}
+                      style={{ pointerEvents: 'auto', opacity: 1 }}
                     >
                       {pose.status === 'loading' ? 'loading cortex…' : 'start camera'}
                     </button>
+                    {pose.status === 'error' && <p className="err">{pose.error}</p>}
                   </>
                 )}
               </div>
