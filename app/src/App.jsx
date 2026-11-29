@@ -53,7 +53,15 @@ function Shell() {
           onExit={() => setScreen('select')}
           onDone={() => setScreen('leaderboard')}
         />
-      ) : null;
+      ) : (
+        <SelectScreen
+          onExit={exit}
+          onPick={(r) => {
+            setRoutine(r);
+            setScreen('flow');
+          }}
+        />
+      );
       break;
     case 'studio':
       body = <StudioScreen onExit={exit} />;
