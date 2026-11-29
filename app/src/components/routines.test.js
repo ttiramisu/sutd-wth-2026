@@ -3,9 +3,9 @@ import { ROUTINES, getRoutine, windowAt, stepSeconds } from './routines.js';
 import { getExpression } from './expressions.js';
 
 describe('the routine library', () => {
-  it('has four routines with unique ids', () => {
-    expect(ROUTINES.length).toBe(4);
-    expect(new Set(ROUTINES.map((r) => r.id)).size).toBe(4);
+  it('has five routines with unique ids', () => {
+    expect(ROUTINES.length).toBe(5);
+    expect(new Set(ROUTINES.map((r) => r.id)).size).toBe(5);
   });
 
   it('looks routines up by id', () => {

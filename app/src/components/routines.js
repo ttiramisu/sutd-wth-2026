@@ -76,7 +76,51 @@ const ARM_EXERCISE_TIMELINE = [
   { t: 47.0, dur: 3.0, expression: 'arms-down' },
 ];
 
+// Full body mobility routine — arms only, more variety
+const MOBILITY_TIMELINE = [
+  { t: 2.0, dur: 3.5, expression: 'arms-up' },
+  { t: 5.5, dur: 3.0, expression: 'arms-side' },
+  { t: 8.5, dur: 2.5, expression: 'arms-down' },
+  { t: 11.0, dur: 3.0, expression: 'side-stretch-left' },
+  { t: 14.0, dur: 3.0, expression: 'arms-down' },
+  { t: 17.0, dur: 3.0, expression: 'side-stretch-right' },
+  { t: 20.0, dur: 2.5, expression: 'arms-down' },
+  { t: 22.5, dur: 3.5, expression: 'wings-up' },
+  { t: 26.0, dur: 3.0, expression: 'circles' },
+  { t: 29.0, dur: 2.5, expression: 'arms-down' },
+  { t: 31.5, dur: 3.5, expression: 'cross-heart' },
+  { t: 35.0, dur: 3.0, expression: 'prayer' },
+  { t: 38.0, dur: 2.5, expression: 'overhead-clasp' },
+  { t: 40.5, dur: 3.0, expression: 'left-arm-reach' },
+  { t: 43.5, dur: 2.5, expression: 'arms-down' },
+  { t: 46.0, dur: 3.0, expression: 'right-arm-reach' },
+  { t: 49.0, dur: 3.0, expression: 'eureka' },
+  { t: 52.0, dur: 3.0, expression: 'skyward' },
+  { t: 55.0, dur: 3.5, expression: 'arms-down' },
+  { t: 58.5, dur: 3.5, expression: 'arms-up' },
+  { t: 62.0, dur: 3.0, expression: 'arms-side' },
+  { t: 65.0, dur: 3.0, expression: 'applause' },
+  { t: 68.0, dur: 4.0, expression: 'arms-down' },
+];
+
 export const ROUTINES = [
+  {
+    id: 'mobility-flow',
+    title: 'Mobility Flow',
+    subtitle: 'full range · stretch and reach',
+    essence: 'rehabilitation',
+    difficulty: 'medium',
+    bpm: 92,
+    seconds: 72,
+    rootHz: 52,
+    kick: [0.6, 0, 0, 0, 0, 0, 0.4, 0, 0.6, 0, 0, 0, 0, 0, 0.3, 0],
+    hat: [0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0.15, 0.25, 0],
+    snare: S(),
+    clap: S(),
+    bass: [0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0],
+    pluck: [7, 0, 0, 10, 0, 0, 14, 0, 7, 0, 0, 10, 0, 0, 12, 0],
+    timeline: MOBILITY_TIMELINE,
+  },
   {
     id: 'arm-exercise',
     title: 'Arm Exercise',
