@@ -110,12 +110,16 @@ static const float EASE_ALPHA =
 // NVS (persisted calibration)
 // ================================================================
 
+// Factory-default trims — used when NVS has no stored value.
+// These are the calibrated zero-offsets for this build's servos.
+static const int8_t DEFAULT_TRIMS[JOINT_COUNT] = {39, 26, 45, 60, 60, -21};
+
 static void nvsLoad() {
   prefs.begin("hmc", true);
   for (int i = 0; i < JOINT_COUNT; i++) {
     char key[4];
     snprintf(key, sizeof(key), "t%d", i);
-    trims[i] = (int8_t)prefs.getChar(key, 0);
+    trims[i] = (int8_t)prefs.getChar(key, DEFAULT_TRIMS[i]);
   }
   mirror = prefs.getBool("mirror", false);
   prefs.end();
