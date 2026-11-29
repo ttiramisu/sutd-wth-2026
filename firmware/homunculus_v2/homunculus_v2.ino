@@ -70,8 +70,8 @@ typedef struct {
 static const JointSpec JOINTS[JOINT_COUNT] = {
   { "leftShoulder", 2, true, 0, 180 },
   { "rightShoulder", 3, false, 0, 180 },
-  { "leftElbow", 7, true, 0, 180 },
-  { "rightElbow", 6, false, 0, 180 },
+  { "leftElbow", 7, false, 0, 180 },
+  { "rightElbow", 6, true, 0, 180 },
   { "leftHip", 1, true, 0, 180 },
   { "rightHip", 0, false, 0, 180 },
 };
@@ -112,7 +112,7 @@ static const float EASE_ALPHA =
 
 // Factory-default trims — used when NVS has no stored value.
 // These are the calibrated zero-offsets for this build's servos.
-static const int8_t DEFAULT_TRIMS[JOINT_COUNT] = {39, 26, 45, 60, 60, -21};
+static const int8_t DEFAULT_TRIMS[JOINT_COUNT] = { 39, 26, 45, 60, 60, -21 };
 
 static void nvsLoad() {
   prefs.begin("hmc", true);
