@@ -24,18 +24,40 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div className="crash-panel">
-          <h2>cortical fault</h2>
-          <p>
-            A part of the control room failed to render:{' '}
-            <code>{String(this.state.error?.message ?? this.state.error)}</code>
+        <div
+          className="crash-panel"
+          style={{
+            background: '#ff0000',
+            color: '#ffffff',
+            padding: '20px',
+            borderRadius: '10px',
+            minHeight: '200px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '10px',
+            zIndex: 9999,
+          }}
+        >
+          <h2 style={{ fontSize: '24px', margin: 0 }}>⚠ CORTICAL FAULT</h2>
+          <p style={{ margin: 0, fontFamily: 'monospace' }}>
+            {String(this.state.error?.message ?? this.state.error)}
           </p>
           <button
             type="button"
-            className="primary-btn"
+            style={{
+              padding: '10px 20px',
+              fontSize: '16px',
+              background: '#ffffff',
+              color: '#ff0000',
+              border: 'none',
+              borderRadius: '5px',
+              cursor: 'pointer',
+            }}
             onClick={() => this.setState({ error: null })}
           >
-            re-establish supervision
+            Try again
           </button>
         </div>
       );
