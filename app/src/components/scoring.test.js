@@ -86,10 +86,10 @@ describe('window judging', () => {
 });
 
 describe('expression dataset invariants', () => {
-  it('has eight expressions with unique ids', () => {
-    expect(EXPRESSIONS.length).toBe(8);
+  it('has thirteen expressions with unique ids', () => {
+    expect(EXPRESSIONS.length).toBe(13);
     const ids = new Set(EXPRESSIONS.map((e) => e.id));
-    expect(ids.size).toBe(8);
+    expect(ids.size).toBe(13);
   });
 
   it('has complete targets: six angles within 0..180', () => {

@@ -56,7 +56,44 @@ const REM_TIMELINE = [
 // Velocity helper: 16 steps, silent by default.
 const S = () => Array(16).fill(0);
 
+// Hands-only exercise: arms only, legs stay neutral. A gentle
+// stretching flow that works even without functioning legs.
+const ARM_EXERCISE_TIMELINE = [
+  { t: 2.0, dur: 4.0, expression: 'arms-up' },
+  { t: 6.0, dur: 3.0, expression: 'arms-side' },
+  { t: 9.0, dur: 3.0, expression: 'arms-down' },
+  { t: 12.0, dur: 3.0, expression: 'left-arm-reach' },
+  { t: 15.0, dur: 3.0, expression: 'arms-down' },
+  { t: 18.0, dur: 3.0, expression: 'right-arm-reach' },
+  { t: 21.0, dur: 3.0, expression: 'arms-down' },
+  { t: 24.0, dur: 4.0, expression: 'arms-side' },
+  { t: 28.0, dur: 3.0, expression: 'thinker' },
+  { t: 31.0, dur: 3.0, expression: 'arms-up' },
+  { t: 34.0, dur: 3.0, expression: 'arms-side' },
+  { t: 37.0, dur: 3.0, expression: 'arms-down' },
+  { t: 40.0, dur: 3.0, expression: 'applause' },
+  { t: 43.0, dur: 4.0, expression: 'eureka' },
+  { t: 47.0, dur: 3.0, expression: 'arms-down' },
+];
+
 export const ROUTINES = [
+  {
+    id: 'arm-exercise',
+    title: 'Arm Exercise',
+    subtitle: 'hands only · stretch and reach',
+    essence: 'rehabilitation',
+    difficulty: 'gentle',
+    bpm: 88,
+    seconds: 52,
+    rootHz: 55,
+    kick: [0.7, 0, 0, 0, 0, 0, 0.5, 0, 0.7, 0, 0, 0, 0, 0, 0.4, 0],
+    hat: [0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0.2, 0.3, 0],
+    snare: S(),
+    clap: S(),
+    bass: [0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0],
+    pluck: [7, 0, 0, 12, 0, 0, 15, 0, 7, 0, 0, 12, 0, 0, 10, 0],
+    timeline: ARM_EXERCISE_TIMELINE,
+  },
   {
     id: 'first-light',
     title: 'First Light',
