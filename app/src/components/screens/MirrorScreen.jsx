@@ -230,8 +230,18 @@ export default function MirrorScreen({ onExit }) {
             <button type="button" className="ghost-btn" onClick={serial.relax}>
               relax (faint)
             </button>
-            <button type="button" className="ghost-btn" onClick={serial.neutral}>
-              neutral
+            <button
+              type="button"
+              className="ghost-btn"
+              onClick={() => {
+                // Reset to T-pose AND pause sending so the robot stays there
+                setSendToPuppet(false);
+                serial.neutral();
+                setDisplayPose(NEUTRAL_POSE);
+                measuredRef.current = null;
+              }}
+            >
+              reset to T-pose
             </button>
             {pose.status === 'running' ? (
               <button type="button" className="danger-btn" onClick={() => pose.stop()}>
