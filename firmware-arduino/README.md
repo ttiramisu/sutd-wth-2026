@@ -1,54 +1,58 @@
 # Homunculus firmware (Arduino IDE)
 
-The same brainstem as [`../firmware`](../firmware) (PlatformIO), packaged as an
-Arduino IDE sketch. Pick whichever IDE you prefer — the two folders mirror
-each other; **the PlatformIO tree is canonical** (change it there first, then
-copy here if you keep both).
+**One file, all fixes included.**
 
-## Quick start (Arduino IDE 2.x)
+Open **`homunculus/homunculus.ino`** in Arduino IDE 2.x, set **Tools → Board →
+ESP32 Dev Module**, install the *Adafruit PWM Servo Driver Library*, then Upload.
 
-1. Open **`firmware-arduino/homunculus`** as a sketch (File → Open → pick
-   `homunculus.ino`; the folder is the sketch).
-2. **Tools → Board → esp32 → ESP32 Dev Module.** ← for the ESP32-WROOM-32
-   on the rig. The web app's Web Serial link goes through the devkit's
-   USB-UART bridge into UART0 — no extra settings needed. (On an ESP32-S3
-   instead use *ESP32S3 Dev Module* and set **USB CDC On Boot → Enabled**;
-   `HMC_HAS_USB_CDC` in `config.h` switches the plumbing.)
-3. Install the library (one time): **Tools → Manage Libraries** → search
-   *“Adafruit PWM Servo Driver”* → Install (accept the *Adafruit BusIO*
-   dependency).
-4. Plug the ESP32 by its USB port → **Tools → Port** → select it.
-5. **Sketch → Upload.**
-6. Open the Serial Monitor at **115200 baud**:
+## What's in this file
 
-   ```
-   # HOMUNCULUS fw=1.0.0 joints=6 mirror=0 trims=0,0,0,0,0,0 pca9685=ok
-   ```
-
-## Sketch layout
-
-| File | Role |
-|---|---|
-| `homunculus.ino` | setup()/loop() — scheduler, LED heartbeat, BOOT faint reflex |
-| `config.h` | **every user-configurable pin and constant** (I²C, PCA9685, LED, button, joint table) |
-| `protocol.{h,cpp}` | serial line parser + dispatcher + status line |
-| `joints.{h,cpp}` | the cerebellum — easing, angle→pulse math |
-| `servo_driver.{h,cpp}` | PCA9685 wrapper, redundant-write suppression |
-| `calib.{h,cpp}` | trims + mirror persisted in NVS flash |
-
-Plain `.h`/`.cpp` files (no Arduino preprocessing, no prototype injection) —
-the `.ino` is deliberately minimal so the Arduino IDE’s code mangling has
-nothing to mangle.
-
-## Flash size, PSRAM, partition
-
-Defaults work: 4 MB flash, default partition scheme, PSRAM disabled. If your
-module is 8 MB (N8R2/N16R8), set **Tools → Flash Size → 8MB** — the sketch
-itself uses ~340 KB of flash either way, so even 4 MB has room for the app,
-OTA, and more.
+The complete v2 firmware: servo control, serial protocol, camera-mirroring
+support, BOOT button faint reflex, LED heartbeat — everything in ~430 lines
+of Arduino C++.
 
 ## Wiring
 
-Identical to the PlatformIO build: [`../docs/HARDWARE.md`](../docs/HARDWARE.md).
-The defaults in `config.h` are I²C SDA→GPIO8, SCL→GPIO9, servos on PCA9685
-channels 0–5, LED on GPIO2, faint reflex on the BOOT button (GPIO0).
+| PCA9685 pin | Connects to | Notes |
+|---|---|---|
+| **SDA** | ESP32 **GPIO21** | Standard I²C data |
+| **SCL** | ESP32 **GPIO22** | Standard I²C clock |
+| **VCC** | ESP32 **3.3V** | Logic power (NOT 5V) |
+| **GND** | ESP32 **GND** | Must be common with servo supply ground |
+| **V+** | External **5V ≥3A** | Servo power — never from the ESP32 |
+
+> ⚠️ **DO NOT use GPIO8 or GPIO9 for I²C on ESP32-WROOM-32!**
+> Those pins are internally connected to the flash chip. Using them
+> causes an unrecoverable bootloop.
+
+## Servo connections
+
+| PCA9685 Channel | Joint | Notes |
+|---|---|---|
+| CH0 | Right Hip | |
+| CH1 | Left Hip | |
+| CH2 | Left Shoulder | |
+| CH3 | Right Shoulder | |
+| CH6 | Left Elbow | |
+| CH7 | Right Elbow | |
+
+## Protocol
+
+115200 baud, LF-terminated ASCII:
+
+```
+?          → "# HOMUNCULUS fw=2.0.0 joints=6 mirror=0 trims=0,0,0,0,0,0 pca9685=ok"
+N          → "# OK N"    (ease all joints to 90°)
+R          → "# OK R"    (relax — all servos go limp)
+S0 45      → "# OK S0 45" (set joint 0 to 45°)
+T0 5       → "# OK T0 5"  (trim joint 0 by +5°)
+M1         → "# OK M1"    (enable mirror)
+90,88,45,120,10,170      (full-pose target, eased, no ack)
+```
+
+## Board variants
+
+| Board | Setting | Notes |
+|---|---|---|
+| ESP32-WROOM-32 (any devkit) | "ESP32 Dev Module" | I²C on GPIO21/22 |
+| ESP32-S3 | "ESP32S3 Dev Module" + USB CDC On Boot: Enabled | Same I²C pins |
