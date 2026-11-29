@@ -70,10 +70,10 @@ typedef struct {
 static const JointSpec JOINTS[JOINT_COUNT] = {
   { "leftShoulder", 2, true, 0, 180 },
   { "rightShoulder", 3, false, 0, 180 },
-  { "leftElbow", 7, true, 0, 180 },
-  { "rightElbow", 6, false, 0, 180 },
-  { "leftHip", 1, true, 0, 180 },
-  { "rightHip", 0, false, 0, 180 },
+  { "leftElbow", 7, false, 0, 180 },
+  { "rightElbow", 6, true, 0, 180 },
+  { "leftHip", 1, false, 0, 180 },
+  { "rightHip", 0, true, 0, 180 },
 };
 
 #define TRIM_MIN (-45)
