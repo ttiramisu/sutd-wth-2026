@@ -56,62 +56,41 @@ const REM_TIMELINE = [
 // Velocity helper: 16 steps, silent by default.
 const S = () => Array(16).fill(0);
 
-// Hands-only exercise: arms only, legs stay neutral. A gentle
-// stretching flow that works even without functioning legs.
+// Hands-only exercise: arms only, 30 seconds
 const ARM_EXERCISE_TIMELINE = [
-  { t: 2.0, dur: 4.0, expression: 'arms-up' },
-  { t: 6.0, dur: 3.0, expression: 'arms-side' },
-  { t: 9.0, dur: 3.0, expression: 'arms-down' },
-  { t: 12.0, dur: 3.0, expression: 'left-arm-reach' },
-  { t: 15.0, dur: 3.0, expression: 'arms-down' },
-  { t: 18.0, dur: 3.0, expression: 'right-arm-reach' },
-  { t: 21.0, dur: 3.0, expression: 'arms-down' },
-  { t: 24.0, dur: 4.0, expression: 'arms-side' },
-  { t: 28.0, dur: 3.0, expression: 'thinker' },
-  { t: 31.0, dur: 3.0, expression: 'arms-up' },
-  { t: 34.0, dur: 3.0, expression: 'arms-side' },
-  { t: 37.0, dur: 3.0, expression: 'arms-down' },
-  { t: 40.0, dur: 3.0, expression: 'applause' },
-  { t: 43.0, dur: 4.0, expression: 'eureka' },
-  { t: 47.0, dur: 3.0, expression: 'arms-down' },
+  { t: 2.0, dur: 3.5, expression: 'arms-up' },
+  { t: 5.5, dur: 3.0, expression: 'arms-side' },
+  { t: 8.5, dur: 3.0, expression: 'arms-down' },
+  { t: 11.5, dur: 3.0, expression: 'left-arm-reach' },
+  { t: 14.5, dur: 3.0, expression: 'right-arm-reach' },
+  { t: 17.5, dur: 3.0, expression: 'eureka' },
+  { t: 20.5, dur: 3.0, expression: 'applause' },
+  { t: 23.5, dur: 3.0, expression: 'arms-side' },
+  { t: 26.5, dur: 3.5, expression: 'arms-down' },
 ];
 
-// Full body mobility routine — arms only, more variety
+// Full body mobility routine — arms only, 30 seconds
 const MOBILITY_TIMELINE = [
   { t: 2.0, dur: 3.5, expression: 'arms-up' },
   { t: 5.5, dur: 3.0, expression: 'arms-side' },
-  { t: 8.5, dur: 2.5, expression: 'arms-down' },
-  { t: 11.0, dur: 3.0, expression: 'side-stretch-left' },
-  { t: 14.0, dur: 3.0, expression: 'arms-down' },
-  { t: 17.0, dur: 3.0, expression: 'side-stretch-right' },
-  { t: 20.0, dur: 2.5, expression: 'arms-down' },
-  { t: 22.5, dur: 3.5, expression: 'wings-up' },
-  { t: 26.0, dur: 3.0, expression: 'circles' },
-  { t: 29.0, dur: 2.5, expression: 'arms-down' },
-  { t: 31.5, dur: 3.5, expression: 'cross-heart' },
-  { t: 35.0, dur: 3.0, expression: 'prayer' },
-  { t: 38.0, dur: 2.5, expression: 'overhead-clasp' },
-  { t: 40.5, dur: 3.0, expression: 'left-arm-reach' },
-  { t: 43.5, dur: 2.5, expression: 'arms-down' },
-  { t: 46.0, dur: 3.0, expression: 'right-arm-reach' },
-  { t: 49.0, dur: 3.0, expression: 'eureka' },
-  { t: 52.0, dur: 3.0, expression: 'skyward' },
-  { t: 55.0, dur: 3.5, expression: 'arms-down' },
-  { t: 58.5, dur: 3.5, expression: 'arms-up' },
-  { t: 62.0, dur: 3.0, expression: 'arms-side' },
-  { t: 65.0, dur: 3.0, expression: 'applause' },
-  { t: 68.0, dur: 4.0, expression: 'arms-down' },
+  { t: 8.5, dur: 3.0, expression: 'side-stretch-left' },
+  { t: 11.5, dur: 3.0, expression: 'side-stretch-right' },
+  { t: 14.5, dur: 3.0, expression: 'wings-up' },
+  { t: 17.5, dur: 3.0, expression: 'cross-heart' },
+  { t: 20.5, dur: 3.5, expression: 'left-arm-reach' },
+  { t: 24.0, dur: 3.0, expression: 'right-arm-reach' },
+  { t: 27.0, dur: 3.0, expression: 'arms-down' },
 ];
 
 export const ROUTINES = [
   {
     id: 'mobility-flow',
     title: 'Mobility Flow',
-    subtitle: 'full range · stretch and reach',
+    subtitle: 'quick stretch · arms only',
     essence: 'rehabilitation',
     difficulty: 'medium',
     bpm: 92,
-    seconds: 72,
+    seconds: 30,
     rootHz: 52,
     kick: [0.6, 0, 0, 0, 0, 0, 0.4, 0, 0.6, 0, 0, 0, 0, 0, 0.3, 0],
     hat: [0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0.15, 0.25, 0],
@@ -124,11 +103,11 @@ export const ROUTINES = [
   {
     id: 'arm-exercise',
     title: 'Arm Exercise',
-    subtitle: 'hands only · stretch and reach',
+    subtitle: 'quick stretch · hands only',
     essence: 'rehabilitation',
     difficulty: 'gentle',
     bpm: 88,
-    seconds: 52,
+    seconds: 30,
     rootHz: 55,
     kick: [0.7, 0, 0, 0, 0, 0, 0.5, 0, 0.7, 0, 0, 0, 0, 0, 0.4, 0],
     hat: [0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0.2, 0.3, 0],
